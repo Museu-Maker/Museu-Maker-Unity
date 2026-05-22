@@ -1,0 +1,819 @@
+fileFormatVersion: 2
+guid: d0c4ed49b9630d24bb3459c3ddc0b00a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 899762901672278804
+    second: ArteMakerLogo_0
+  - first:
+      213: 3159854894390735423
+    second: ArteMakerLogo_1
+  - first:
+      213: -3593106209412505981
+    second: ArteMakerLogo_2
+  - first:
+      213: 1887046170233263529
+    second: ArteMakerLogo_3
+  - first:
+      213: -757118814004149295
+    second: ArteMakerLogo_4
+  - first:
+      213: -688518399925923991
+    second: ArteMakerLogo_5
+  - first:
+      213: -5352385326209015539
+    second: ArteMakerLogo_6
+  - first:
+      213: 6726746899858725573
+    second: ArteMakerLogo_7
+  - first:
+      213: -2749326038017393853
+    second: ArteMakerLogo_8
+  - first:
+      213: -4709953512677100393
+    second: ArteMakerLogo_9
+  - first:
+      213: 2584251208476450121
+    second: ArteMakerLogo_10
+  - first:
+      213: 462453383660029366
+    second: ArteMakerLogo_11
+  - first:
+      213: 8147327824277368018
+    second: ArteMakerLogo_12
+  - first:
+      213: 1395751662171502486
+    second: ArteMakerLogo_13
+  - first:
+      213: 5907330224341270903
+    second: ArteMakerLogo_14
+  - first:
+      213: 5602576695857094044
+    second: ArteMakerLogo_15
+  - first:
+      213: 817036605382192616
+    second: ArteMakerLogo_16
+  - first:
+      213: 7838494425889385662
+    second: ArteMakerLogo_17
+  - first:
+      213: 9202969420249320917
+    second: ArteMakerLogo_18
+  - first:
+      213: 3803714121734613171
+    second: ArteMakerLogo_19
+  - first:
+      213: -1771953150397211988
+    second: ArteMakerLogo_20
+  - first:
+      213: -98217986115860545
+    second: ArteMakerLogo_21
+  - first:
+      213: 2567983578090366031
+    second: ArteMakerLogo_22
+  - first:
+      213: 7879891944725000846
+    second: ArteMakerLogo_23
+  - first:
+      213: -9110682020870685432
+    second: ArteMakerLogo_24
+  - first:
+      213: -2364148854266408256
+    second: ArteMakerLogo_25
+  - first:
+      213: 823565502937991667
+    second: ArteMakerLogo_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ArteMakerLogo_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 409
+        width: 278
+        height: 254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41b304887999c7c00800000000000000
+      internalID: 899762901672278804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_1
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 416
+        width: 126
+        height: 247
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3270f9e84f0adb20800000000000000
+      internalID: 3159854894390735423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_2
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 408
+        width: 187
+        height: 336
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38e97bb80f8b22ec0800000000000000
+      internalID: -3593106209412505981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_3
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 409
+        width: 269
+        height: 254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a5d38b6e72203a10800000000000000
+      internalID: 1887046170233263529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_4
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 132
+        width: 353
+        height: 248
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d38486337c2e75f0800000000000000
+      internalID: -757118814004149295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_5
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 319
+        width: 48
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96f4817c924e176f0800000000000000
+      internalID: -688518399925923991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_6
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 341
+        width: 51
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d016c4a67e188b5b0800000000000000
+      internalID: -5352385326209015539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_7
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 348
+        width: 52
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ca1a046aa43a5d50800000000000000
+      internalID: 6726746899858725573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_8
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 327
+        width: 57
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34bbd34f88e68d9d0800000000000000
+      internalID: -2749326038017393853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_9
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 127
+        width: 259
+        height: 258
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79437401c32e2aeb0800000000000000
+      internalID: -4709953512677100393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_10
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 126
+        width: 269
+        height: 254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94ddc9b38ca1dd320800000000000000
+      internalID: 2584251208476450121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_11
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 133
+        width: 126
+        height: 247
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b5cb3af6e6fa6600800000000000000
+      internalID: 462453383660029366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_12
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 287
+        width: 46
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dc65b26d7f111170800000000000000
+      internalID: 8147327824277368018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_13
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 251
+        width: 33
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 697b462edb4be5310800000000000000
+      internalID: 1395751662171502486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_14
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 292
+        width: 52
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7714ac86a8d0bf150800000000000000
+      internalID: 5907330224341270903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_15
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 302
+        width: 49
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9d917732d950cd40800000000000000
+      internalID: 5602576695857094044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_16
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 272
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8edeb48b672b65b00800000000000000
+      internalID: 817036605382192616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_17
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 283
+        width: 55
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebc2405762de7cc60800000000000000
+      internalID: 7838494425889385662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_18
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 251
+        width: 37
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dd4eb4ade387bf70800000000000000
+      internalID: 9202969420249320917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_19
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 203
+        width: 42
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b8e02d37d189c430800000000000000
+      internalID: 3803714121734613171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_20
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 127
+        width: 114
+        height: 163
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caa90f77ff1c867e0800000000000000
+      internalID: -1771953150397211988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_21
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 162
+        width: 51
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb78203134f03aef0800000000000000
+      internalID: -98217986115860545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_22
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 203
+        width: 37
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f44ec11657f43a320800000000000000
+      internalID: 2567983578090366031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_23
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 181
+        width: 45
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e82bbc969fffa5d60800000000000000
+      internalID: 7879891944725000846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_24
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 180
+        width: 51
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80df674f8fa509180800000000000000
+      internalID: -9110682020870685432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_25
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 135
+        width: 55
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c2dd41942bd03fd0800000000000000
+      internalID: -2364148854266408256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArteMakerLogo_26
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 130
+        width: 53
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f982e32674ed6b00800000000000000
+      internalID: 823565502937991667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ArteMakerLogo_0: 899762901672278804
+      ArteMakerLogo_1: 3159854894390735423
+      ArteMakerLogo_10: 2584251208476450121
+      ArteMakerLogo_11: 462453383660029366
+      ArteMakerLogo_12: 8147327824277368018
+      ArteMakerLogo_13: 1395751662171502486
+      ArteMakerLogo_14: 5907330224341270903
+      ArteMakerLogo_15: 5602576695857094044
+      ArteMakerLogo_16: 817036605382192616
+      ArteMakerLogo_17: 7838494425889385662
+      ArteMakerLogo_18: 9202969420249320917
+      ArteMakerLogo_19: 3803714121734613171
+      ArteMakerLogo_2: -3593106209412505981
+      ArteMakerLogo_20: -1771953150397211988
+      ArteMakerLogo_21: -98217986115860545
+      ArteMakerLogo_22: 2567983578090366031
+      ArteMakerLogo_23: 7879891944725000846
+      ArteMakerLogo_24: -9110682020870685432
+      ArteMakerLogo_25: -2364148854266408256
+      ArteMakerLogo_26: 823565502937991667
+      ArteMakerLogo_3: 1887046170233263529
+      ArteMakerLogo_4: -757118814004149295
+      ArteMakerLogo_5: -688518399925923991
+      ArteMakerLogo_6: -5352385326209015539
+      ArteMakerLogo_7: 6726746899858725573
+      ArteMakerLogo_8: -2749326038017393853
+      ArteMakerLogo_9: -4709953512677100393
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
