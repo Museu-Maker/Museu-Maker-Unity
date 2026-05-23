@@ -1,0 +1,63 @@
+﻿
+using UnityEngine;
+
+
+public class Player : MonoBehaviour
+{
+    [SerializeField] public float speed = 20f;
+    private Rigidbody2D rb;
+    private Animator animator;
+    private SpriteRenderer spritePlayer;
+
+
+
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
+        spritePlayer = GetComponent<SpriteRenderer>();
+    }
+    void FixedUpdate()
+    {
+        HandleMovement();
+    }
+
+    void HandleMovement()
+    {
+        if ((Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D)))
+        {
+            MoveRight();
+        }
+        else if ((Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A)))
+        {
+            MoveLeft();
+        }
+        else
+        {
+           Idle();
+        }
+    }
+    void isFliP(bool flip)
+    {
+        spritePlayer.flipX = flip;
+    }
+
+    public void MoveRight()
+    {
+        rb.linearVelocity = new Vector2(1f * speed, rb.linearVelocity.y);
+        animator.SetBool("Andando", true);
+        isFliP(true);
+    }
+    public void MoveLeft()
+    {
+        rb.linearVelocity = new Vector2(-1f * speed, rb.linearVelocity.y);
+        animator.SetBool("Andando", true);
+        isFliP(false);
+    }
+
+    public void Idle()
+    {
+        animator.SetBool("Andando", false); 
+    }
+
+}
