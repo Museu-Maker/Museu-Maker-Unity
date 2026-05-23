@@ -17,6 +17,7 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         spritePlayer = GetComponent<SpriteRenderer>();
+        Cursor.lockState = CursorLockMode.Locked;
     }
     void FixedUpdate()
     {
