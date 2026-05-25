@@ -1947,8 +1947,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1010123172}
-        m_TargetAssemblyTypeName: VisualizadorObra, Assembly-CSharp
-        m_MethodName: Fechar
+        m_TargetAssemblyTypeName: ArtVisualizer, Assembly-CSharp
+        m_MethodName: Close
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2697,10 +2697,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c4b8fee3c9c64f44b1268b85711ce88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  painel: {fileID: 1010123170}
-  imagem: {fileID: 1803709470}
-  titulo: {fileID: 920524808}
-  descricao: {fileID: 511461413}
+  panel: {fileID: 1010123170}
+  image: {fileID: 1803709470}
+  defaultSprite: {fileID: 21300000, guid: 276889b0e88692a44b577ba497018f88, type: 3}
+  title: {fileID: 920524808}
+  description: {fileID: 511461413}
+  infoButton: {fileID: 652749740}
 --- !u!1 &1014495149
 GameObject:
   m_ObjectHideFlags: 0
@@ -2923,6 +2925,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetScene: 3.Pencil
+  clickImage: {fileID: 0}
 --- !u!1 &1053504082
 GameObject:
   m_ObjectHideFlags: 0
@@ -3291,9 +3294,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09e49b9a19f5ff143b3496681adda54b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  anualTheme: {fileID: 1728214174}
   content: {fileID: 1180947166}
   cardPrefab: {fileID: 3707883539452424040, guid: 898e5575b2074e44386afd912e4a7327, type: 3}
-  pesquisaInput: {fileID: 669581098}
+  searchInput: {fileID: 669581098}
 --- !u!1 &1447078499
 GameObject:
   m_ObjectHideFlags: 0
@@ -3806,7 +3810,7 @@ GameObject:
   - component: {fileID: 1728214175}
   - component: {fileID: 1728214174}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: Title
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3851,7 +3855,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Arte Para Um Futuro Vivo
+  m_text: Tema Anual
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2cca7942d4b967c4f87adf0e0e6704e1, type: 2}
   m_sharedMaterial: {fileID: -9174227439997154110, guid: 2cca7942d4b967c4f87adf0e0e6704e1, type: 2}
@@ -4128,7 +4132,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 276889b0e88692a44b577ba497018f88, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

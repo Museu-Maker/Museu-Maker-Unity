@@ -1,0 +1,79 @@
+﻿using System.Collections;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Networking;
+using UnityEngine.UI;
+
+public class ArtVisualizer : MonoBehaviour
+{
+    public static ArtVisualizer Instance;
+
+    [SerializeField] private GameObject panel;
+    [SerializeField] private Image image;
+    [SerializeField] private Sprite defaultSprite;
+    [SerializeField] private TMP_Text title;
+    [SerializeField] private TMP_Text description;
+    private ArtsManager manager => ArtsManager.Instance;
+    private void Awake()
+    {
+        Instance = this;
+        image.sprite = defaultSprite;
+        panel.SetActive(false);
+    }
+
+    public void Show(ArtData obra) 
+    {
+        string url = manager.GetImagemURL(obra);
+
+        panel.SetActive(true);
+
+        if(obra.title == string.Empty)
+        {
+            description.text = "Sem informações...";
+            title.text = "Sem Título";
+        }
+        else
+        {
+            title.text = obra.title;
+            description.text =
+            $"{obra.description}\n\n" +
+            $"<b>Técnica:</b> {obra.tecnica}\n\n" +
+            $"<align=\"right\">{obra.autor}</align>";
+        }
+       
+
+        StartCoroutine(LoadImage(url));
+    }
+
+    IEnumerator LoadImage(string url)
+    {
+        UnityWebRequest request = UnityWebRequestTexture.GetTexture(url);
+
+        yield return request.SendWebRequest();
+
+        if (request.result != UnityWebRequest.Result.Success)
+        {
+            Debug.LogError($"Erro ao carregar image: {url}");
+
+            yield break;
+        }
+
+        Texture2D texture =
+            DownloadHandlerTexture.GetContent(request);
+
+        Sprite sprite = Sprite.Create(
+            texture,
+            new Rect(0, 0, texture.width, texture.height),
+            new Vector2(0.5f, 0.5f)
+        );
+
+        image.sprite = sprite;
+    }
+
+    public void Close()
+    {
+        panel.SetActive(false);
+
+        image.sprite = defaultSprite;
+    }
+}

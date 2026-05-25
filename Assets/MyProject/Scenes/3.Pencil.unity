@@ -1126,7 +1126,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 550012649}
         m_TargetAssemblyTypeName: Navigation, Assembly-CSharp
-        m_MethodName: SetYearGallery
+        m_MethodName: SetYear
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1187,6 +1187,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetScene: 4.Gallery
+  clickImage: {fileID: 0}
 --- !u!1 &724372796
 GameObject:
   m_ObjectHideFlags: 0
@@ -1422,21 +1423,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 550012649}
+      - m_Target: {fileID: 886377562}
         m_TargetAssemblyTypeName: Navigation, Assembly-CSharp
         m_MethodName: LoadScene
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 2024
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 550012649}
+      - m_Target: {fileID: 886377562}
         m_TargetAssemblyTypeName: Navigation, Assembly-CSharp
-        m_MethodName: SetYearGallery
+        m_MethodName: SetYear
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1497,6 +1498,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetScene: 4.Gallery
+  clickImage: {fileID: 0}
 --- !u!1 &920949211
 GameObject:
   m_ObjectHideFlags: 0
@@ -1997,6 +1999,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetScene: 2.Museum
+  clickImage: {fileID: 0}
 --- !u!1 &1075626250
 GameObject:
   m_ObjectHideFlags: 0
@@ -2009,6 +2012,7 @@ GameObject:
   - component: {fileID: 1075626254}
   - component: {fileID: 1075626253}
   - component: {fileID: 1075626252}
+  - component: {fileID: 1075626255}
   m_Layer: 5
   m_Name: Button.2026
   m_TagString: Untagged
@@ -2079,7 +2083,31 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1075626253}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1075626255}
+        m_TargetAssemblyTypeName: Navigation, Assembly-CSharp
+        m_MethodName: LoadScene
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1075626255}
+        m_TargetAssemblyTypeName: Navigation, Assembly-CSharp
+        m_MethodName: SetYear
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 2026
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1075626253
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2118,6 +2146,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1075626250}
   m_CullTransparentMesh: 1
+--- !u!114 &1075626255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1075626250}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c64355dbf4bd51e46b1368c5f68ae778, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetScene: 5.Cinema
+  clickImage: {fileID: 0}
 --- !u!1 &1087398861
 GameObject:
   m_ObjectHideFlags: 0
@@ -2295,6 +2337,7 @@ GameObject:
   - component: {fileID: 1306534191}
   - component: {fileID: 1306534190}
   - component: {fileID: 1306534189}
+  - component: {fileID: 1306534192}
   m_Layer: 5
   m_Name: Button.2025
   m_TagString: Untagged
@@ -2365,7 +2408,31 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1306534190}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1306534192}
+        m_TargetAssemblyTypeName: Navigation, Assembly-CSharp
+        m_MethodName: LoadScene
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1306534192}
+        m_TargetAssemblyTypeName: Navigation, Assembly-CSharp
+        m_MethodName: SetYear
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 2025
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1306534190
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2404,6 +2471,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1306534187}
   m_CullTransparentMesh: 1
+--- !u!114 &1306534192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1306534187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c64355dbf4bd51e46b1368c5f68ae778, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetScene: 5.Cinema
+  clickImage: {fileID: 0}
 --- !u!1 &1331946968
 GameObject:
   m_ObjectHideFlags: 0
@@ -2416,6 +2497,7 @@ GameObject:
   - component: {fileID: 1331946972}
   - component: {fileID: 1331946971}
   - component: {fileID: 1331946970}
+  - component: {fileID: 1331946973}
   m_Layer: 5
   m_Name: Button.2024
   m_TagString: Untagged
@@ -2486,7 +2568,31 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1331946971}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1331946973}
+        m_TargetAssemblyTypeName: Navigation, Assembly-CSharp
+        m_MethodName: LoadScene
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 2024
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1331946973}
+        m_TargetAssemblyTypeName: Navigation, Assembly-CSharp
+        m_MethodName: SetYear
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 2024
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1331946971
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2525,6 +2631,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1331946968}
   m_CullTransparentMesh: 1
+--- !u!114 &1331946973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1331946968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c64355dbf4bd51e46b1368c5f68ae778, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetScene: 5.Cinema
+  clickImage: {fileID: 0}
 --- !u!1 &1341777586
 GameObject:
   m_ObjectHideFlags: 0
@@ -2926,7 +3046,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 550012649}
+      - m_Target: {fileID: 1487043789}
         m_TargetAssemblyTypeName: Navigation, Assembly-CSharp
         m_MethodName: LoadScene
         m_Mode: 1
@@ -2938,9 +3058,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 550012649}
+      - m_Target: {fileID: 1487043789}
         m_TargetAssemblyTypeName: Navigation, Assembly-CSharp
-        m_MethodName: SetYearGallery
+        m_MethodName: SetYear
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3001,6 +3121,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetScene: 4.Gallery
+  clickImage: {fileID: 0}
 --- !u!1 &1581028014
 GameObject:
   m_ObjectHideFlags: 0
@@ -4519,8 +4640,10 @@ GameObject:
   m_Component:
   - component: {fileID: 2146526975}
   - component: {fileID: 2146526974}
+  - component: {fileID: 2146526976}
+  - component: {fileID: 2146526977}
   m_Layer: 0
-  m_Name: GalleryManager
+  m_Name: Managers
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4538,8 +4661,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57966b3a196bfe14d875004674a3ab68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  year: 0
-  obras: []
 --- !u!4 &2146526975
 Transform:
   m_ObjectHideFlags: 0
@@ -4555,6 +4676,31 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2146526976
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2146526973}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a119b237af2dac4e8aed9aa5e88db74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2146526977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2146526973}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa6885b7ad3065d4f8873f3e04ed17aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  year: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
