@@ -1,42 +1,56 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using static UnityEngine.AudioSettings;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerController : MonoBehaviour
 {
+    public static PlayerController Instance;
+
     [SerializeField] public float speed = 20f;
+    [SerializeField] private Joystick joystick;
+
     private Rigidbody2D rb;
-    private Animator animator; 
+    private Animator animator;
     private SpriteRenderer spritePlayer;
+
+    private bool isMobile;
+
+
 
     private void Awake()
     {
+        isMobile = Application.isMobilePlatform;
+
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         spritePlayer = GetComponent<SpriteRenderer>();
+
+        joystick.gameObject.SetActive(isMobile);
         Cursor.lockState = CursorLockMode.Locked;
     }
     void FixedUpdate()
     {
         HandleMovement();
     }
-
-    void HandleMovement()
+     
+    public void HandleMovement()
     {
-        if ((Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D)))
+        if ((Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D) || joystick.Horizontal > 0))
         {
             MoveRight();
         }
-        else if ((Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A)))
+        else if ((Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A) || joystick.Horizontal < 0))
         {
             MoveLeft();
         }
         else
         {
-           Idle();
+            Idle();
         }
     }
     public void Idle()
