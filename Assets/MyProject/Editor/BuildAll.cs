@@ -7,48 +7,32 @@ using UnityEngine.Rendering;
 public class BuildAll
 {
 
-    [MenuItem("Build/Build Windows + Android + WebGL")]
+    [MenuItem("Build/Build Linux + Windows + Android + WebGL")]
     public static void BuildWindowsAndAndroidAndWebGL()
+    {
+        BuildLinux();
+        BuildWindows();
+        BuildAndroid ();
+        BuildWebGL();
+    }
+    [MenuItem("Build/Build Linux ")]
+    public static void BuildLinux()
     {
         string[] scenes = EditorBuildSettingsScene.GetActiveSceneList(EditorBuildSettings.scenes);
 
-        // Android
+        // Linux
 
-        BuildPlayerOptions android = new BuildPlayerOptions
+        BuildPlayerOptions linux = new BuildPlayerOptions
         {
             scenes = scenes,
-            locationPathName = "Builds/Android/Museu Maker.apk",
-            target = BuildTarget.Android,
-            options = BuildOptions.None
-        };
-         
-        BuildPipeline.BuildPlayer(android);
-
-        // Windows
-
-        BuildPlayerOptions windows = new BuildPlayerOptions
-        {
-            scenes = scenes,
-            locationPathName = "Builds/Windows/Museu Maker.exe", 
-            target = BuildTarget.StandaloneWindows64,
+            locationPathName = "Builds/Linux/Museu Maker/Museu Maker.x86_64",
+            target = BuildTarget.StandaloneLinux64,
             options = BuildOptions.None
         };
 
-        BuildPipeline.BuildPlayer(windows);
-
-        // Web
-
-        BuildPlayerOptions web = new BuildPlayerOptions
-        {
-            scenes = scenes,
-            locationPathName = "Builds/WebGL/Museu Maker",
-            target = BuildTarget.WebGL,
-            options = BuildOptions.None
-        };
-
-        BuildPipeline.BuildPlayer(web);
+        BuildPipeline.BuildPlayer(linux);
     }
-
+    
     [MenuItem("Build/Build Windows ")]
     public static void BuildWindows()
     {
@@ -59,7 +43,7 @@ public class BuildAll
         BuildPlayerOptions windows = new BuildPlayerOptions
         {
             scenes = scenes,
-            locationPathName = "Builds/Windows/Museu Maker.exe",
+            locationPathName = "Builds/Windows/Museu Maker/Museu Maker.exe",
             target = BuildTarget.StandaloneWindows64,
             options = BuildOptions.None
         };
