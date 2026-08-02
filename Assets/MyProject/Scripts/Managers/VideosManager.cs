@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Networking;
+using UnityEngine.Video;
 
 public class VideosManager : MonoBehaviour
 {
@@ -9,9 +10,8 @@ public class VideosManager : MonoBehaviour
     private ThemeManager themeManager => ThemeManager.Instance;
 
     private string baseURL = "https://alyssonsb.github.io/Museu-Maker-Assets/videos/";
-    private string jsonURL = "https://alyssonsb.github.io/Museu-Maker-Assets/json/";
 
-    private Dictionary<int, List<VideoData>> videosByYear = new();
+    private Dictionary<int, List<VideoIndexItem>> videosByYear = new();
     private HashSet<int> loadedYears = new();
 
     private Dictionary<string, Sprite> spriteCache = new();
@@ -30,37 +30,57 @@ public class VideosManager : MonoBehaviour
         }
     }
 
-    public IEnumerator LoadJSON()
+    public IEnumerator LoadIndex()
     {
-        if (loadedYears.Contains(themeManager.year)) yield break;
+        int year = themeManager.year;
 
-        UnityWebRequest request = UnityWebRequest.Get($"{jsonURL}{themeManager.year}/videos.json");
+        if (loadedYears.Contains(year))
+            yield break;
+
+
+        string url =
+            $"{baseURL}{year}/index.json";
+
+
+        UnityWebRequest request =
+            UnityWebRequest.Get(url);
+
 
         yield return request.SendWebRequest();
 
-        if (request.result != UnityWebRequest.Result.Success)
+
+        if(request.result != UnityWebRequest.Result.Success)
         {
             Debug.LogError(request.error);
             yield break;
         }
 
-        string json = request.downloadHandler.text;
 
-        VideoList list = JsonUtility.FromJson<VideoList>(json);
+        VideoIndex index =
+            JsonUtility.FromJson<VideoIndex>(
+                request.downloadHandler.text
+            );
 
-        videosByYear[themeManager.year] = new List<VideoData>(list.videos);
 
-        loadedYears.Add(themeManager.year);
+        videosByYear[year] =
+            new List<VideoIndexItem>(index.items);
 
-        Debug.Log($"JSON {themeManager.year} carregado com {list.videos.Length} vídeos.");
 
+        loadedYears.Add(year);
+
+
+        Debug.Log(
+            $"Index {year} carregado com {index.items.Length} vídeos."
+        );
     }
 
-    public List<VideoData> GetVideos()
+    public List<VideoIndexItem> GetVideos()
     {
-        if (videosByYear.ContainsKey(themeManager.year)) return videosByYear[themeManager.year];
+        if(videosByYear.ContainsKey(themeManager.year))
+            return videosByYear[themeManager.year];
 
-        return new List<VideoData>();
+
+        return new List<VideoIndexItem>();
     }
 
     public IEnumerator LoadSprite(string url, System.Action<Sprite> callback)
@@ -102,7 +122,36 @@ public class VideosManager : MonoBehaviour
 
         callback?.Invoke(sprite);
     }
+    public IEnumerator LoadMetadata(
+        string id,
+        System.Action<VideoData> callback)
+    {
+        string url = GetMetadataURL(id);
 
+
+        UnityWebRequest request =
+            UnityWebRequest.Get(url);
+
+
+        yield return request.SendWebRequest();
+
+
+        if(request.result != UnityWebRequest.Result.Success)
+        {
+            Debug.LogError(request.error);
+            callback?.Invoke(null);
+            yield break;
+        }
+
+
+        VideoData data =
+            JsonUtility.FromJson<VideoData>(
+                request.downloadHandler.text
+            );
+
+
+        callback?.Invoke(data);
+    }
     public void ClearCache()
     {
         spriteCache.Clear();
@@ -110,8 +159,18 @@ public class VideosManager : MonoBehaviour
         Debug.Log("Cache de vídeos limpo.");
     }
 
-    public string GetThumbURL(VideoData video)
+    public string GetThumbURL(string id)
     {
-        return $"{baseURL}{themeManager.year}/thumbs/{video.id}.jpg";
+        return $"{baseURL}{themeManager.year}/{id}/thumb.jpg";
+    }
+    
+    public string GetMovieURL(string id)
+    {
+        return $"{baseURL}{themeManager.year}/{id}/movie.mp4";
+    }
+    
+    public string GetMetadataURL(string id)
+    {
+        return $"{baseURL}{themeManager.year}/{id}/metadata.json";
     }
 }

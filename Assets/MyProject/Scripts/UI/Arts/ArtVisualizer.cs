@@ -13,6 +13,8 @@ public class ArtVisualizer : MonoBehaviour
     [SerializeField] private Sprite defaultSprite;
     [SerializeField] private TMP_Text title;
     [SerializeField] private TMP_Text description;
+    [SerializeField] private TMP_Text technique;
+    [SerializeField] private TMP_Text author;
     [SerializeField] private GameObject infoButton;
     private ArtsManager artsManager => ArtsManager.Instance;
     private void Awake()
@@ -24,7 +26,7 @@ public class ArtVisualizer : MonoBehaviour
 
     public void Show(ArtData art)
     {
-        string url = artsManager.GetImagemURL(art);
+        string url = artsManager.GetImageURL(art.id);
 
         panel.SetActive(true);
 
@@ -32,10 +34,9 @@ public class ArtVisualizer : MonoBehaviour
         {
             infoButton.SetActive(true);
             title.text = art.title;
-            description.text =
-            $"{art.description}\n\n" +
-            $"<b>Técnica:</b> {art.technique}\n\n" +
-            $"<align=\"right\">{art.author}</align>";
+            description.text = $"{art.description}";
+            technique.text = $"<b>Técnica:</b> {art.technique}";
+            author.text = $"<b>Autor(es):</b> {art.author}";
         }
         else
         {
@@ -60,7 +61,10 @@ public class ArtVisualizer : MonoBehaviour
     public void Close()
     {
         panel.SetActive(false);
-
+        title.text = null;
+        description.text = null;
+        technique.text = null;
+        author.text = null;
         image.sprite = defaultSprite;
     }
 }

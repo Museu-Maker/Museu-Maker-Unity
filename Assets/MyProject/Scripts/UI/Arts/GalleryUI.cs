@@ -14,33 +14,41 @@ public class GalleryUI : MonoBehaviour
     private ArtsManager artsManager => ArtsManager.Instance;
     private ThemeManager themeManager => ThemeManager.Instance;
 
-    private List<ArtData> arts = new();
+    private List<ArtIndexItem> arts = new();
 
     IEnumerator Start()
     {
         yield return StartCoroutine(themeManager.LoadJSON());
 
         ThemeData currentTheme = themeManager.GetTheme();
+        if(currentTheme != null)
+        {
+            anualTheme.text = currentTheme.title;
+        }
 
-        anualTheme.text = currentTheme.title;
 
-        yield return StartCoroutine(artsManager.LoadJSON());
+
+        yield return StartCoroutine(
+            artsManager.LoadIndex()
+        );
+
 
         arts = artsManager.GetArts();
+
 
         GenerateGallery(arts);
 
         searchInput.onValueChanged.AddListener(Filter);
     }
 
-    void GenerateGallery(List<ArtData> list)
+    void GenerateGallery(List<ArtIndexItem> list)
     {
         foreach (Transform child in content)
         {
             Destroy(child.gameObject);
         }
 
-        foreach (ArtData art in list)
+        foreach (ArtIndexItem art in list)
         {
             GameObject card = Instantiate(cardPrefab, content);
 
@@ -54,8 +62,15 @@ public class GalleryUI : MonoBehaviour
     {
         text = text.ToLower();
 
-        List<ArtData> filters = arts.FindAll(o => o.title.ToLower().Contains(text));
 
-        GenerateGallery(filters);
+        List<ArtIndexItem> filtered =
+            arts.FindAll(art =>
+                art.title
+                    .ToLower()
+                    .Contains(text)
+            );
+
+
+        GenerateGallery(filtered);
     }
 }

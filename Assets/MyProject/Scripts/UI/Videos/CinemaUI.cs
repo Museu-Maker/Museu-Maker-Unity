@@ -13,7 +13,7 @@ public class CinemaUI : MonoBehaviour
     private VideosManager videosManager => VideosManager.Instance;
     private ThemeManager themeManager => ThemeManager.Instance;
 
-    private List<VideoData> videos = new();
+    private List<VideoIndexItem> videos = new();
 
     IEnumerator Start()
     {
@@ -23,8 +23,8 @@ public class CinemaUI : MonoBehaviour
 
         anualTheme.text = currentTheme.title;
 
-        yield return StartCoroutine(videosManager.LoadJSON());
-
+        yield return StartCoroutine(videosManager.LoadIndex());
+        
         videos = videosManager.GetVideos();
 
         GenerateCinema(videos);
@@ -32,18 +32,21 @@ public class CinemaUI : MonoBehaviour
         searchInput.onValueChanged.AddListener(Filter);
     }
 
-    void GenerateCinema(List<VideoData> list)
+    void GenerateCinema(List<VideoIndexItem> list)
     {
-        foreach (Transform child in content)
-        {
+        foreach(Transform child in content)
             Destroy(child.gameObject);
-        }
 
-        foreach (VideoData video in list)
+
+        foreach(VideoIndexItem video in list)
         {
-            GameObject card = Instantiate(cardPrefab, content);
+            GameObject card =
+                Instantiate(cardPrefab, content);
 
-            VideoCardUI ui = card.GetComponent<VideoCardUI>();
+
+            VideoCardUI ui =
+                card.GetComponent<VideoCardUI>();
+
 
             ui.Setting(video);
         }
@@ -53,7 +56,12 @@ public class CinemaUI : MonoBehaviour
     {
         text = text.ToLower();
 
-        List<VideoData> filtered = videos.FindAll(v => v.title.ToLower().Contains(text));
+
+        List<VideoIndexItem> filtered =
+            videos.FindAll(v =>
+                v.title.ToLower().Contains(text)
+            );
+
 
         GenerateCinema(filtered);
     }

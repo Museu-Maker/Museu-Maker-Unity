@@ -7,41 +7,62 @@ public class VideoCardUI : MonoBehaviour
 {
     [SerializeField] private Image thumbnail;
     [SerializeField] private TMP_Text title;
+    [SerializeField] private string link;
 
     private VideosManager videosManager => VideosManager.Instance; 
 
-    private VideoData videoData;
+    private string videoId;
 
-    public void Setting(VideoData video)
+    public void Setting(VideoIndexItem video)
     {
-        videoData = video;
+        videoId = video.id;
 
-        title.text = string.IsNullOrWhiteSpace(video.title) ? "Sem Título" : video.title;
 
-        string url = videosManager.GetThumbURL(video);
+        string url =
+            videosManager.GetThumbURL(video.id);
 
-        StartCoroutine(videosManager.LoadSprite(url, sprite =>{
-                if (sprite == null)
+
+        title.text =
+            string.IsNullOrWhiteSpace(video.title)
+                ? "Sem Título"
+                : video.title;
+
+
+        StartCoroutine(
+            videosManager.LoadSprite(
+                url,
+                sprite =>
                 {
-                    Destroy(gameObject);
+                    if(sprite == null)
+                    {
+                        Destroy(gameObject);
+                        return;
+                    }
 
-                    return;
+                    thumbnail.sprite = sprite;
                 }
-
-                thumbnail.sprite = sprite;
-            })
+            )
         );
     }
 
     public void Open()
     {
-        if (!videoData.HasLink)
-        {
-            Debug.LogWarning($"Vídeo {videoData.id} sem link.");
+        videosManager.StartCoroutine(
+            videosManager.LoadMetadata(
+                videoId,
+                video =>
+                {
+                    if(video != null)
+                        VideoVisualizer.Instance.Show(video);
+                }
+            )
+        );
 
-            return;
-        }
 
-        Application.OpenURL(videoData.link);
+        CinemaUI ui =
+            FindFirstObjectByType<CinemaUI>();
+
+
+        ui.gameObject.SetActive(false);
     }
 }

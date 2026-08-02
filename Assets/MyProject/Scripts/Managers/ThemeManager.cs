@@ -9,7 +9,7 @@ public class ThemeManager : MonoBehaviour
     public static ThemeManager Instance;
     public int year;
 
-    private string jsonURL = "https://alyssonsb.github.io/Museu-Maker-Assets/json/themes.json";
+    private string jsonURL = "https://alyssonsb.github.io/Museu-Maker-Assets/themes.json";
 
     private Dictionary<int, ThemeData> themes = new();
     public bool IsLoaded { get; private set; }
@@ -17,15 +17,15 @@ public class ThemeManager : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.None;
 
-        if (Instance == null)
-        {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-        else
+        if (Instance != null)
         {
             Destroy(gameObject);
+            return;
         }
+
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
     }
 
     public IEnumerator LoadJSON()
@@ -65,10 +65,12 @@ public class ThemeManager : MonoBehaviour
     }
     public ThemeData GetTheme()
     {
-        if (themes.ContainsKey(year))
-            return themes[year];
+        themes.TryGetValue(
+            year,
+            out ThemeData theme
+        );
 
-        return null;
+        return theme;
     }
 
 }
