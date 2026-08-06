@@ -14,9 +14,16 @@ public class CinemaUI : MonoBehaviour
     private ThemeManager themeManager => ThemeManager.Instance;
 
     private List<VideoIndexItem> videos = new();
+    
+    [SerializeField]
+    private GameObject adminButton;
 
     IEnumerator Start()
     {
+        adminButton.SetActive(
+            AdminManager.Instance.IsAdmin
+        );
+        
         yield return StartCoroutine(themeManager.LoadJSON());
 
         ThemeData currentTheme = themeManager.GetTheme();

@@ -15,9 +15,16 @@ public class GalleryUI : MonoBehaviour
     private ThemeManager themeManager => ThemeManager.Instance;
 
     private List<ArtIndexItem> arts = new();
+    
+    [SerializeField]
+    private GameObject adminButton;
 
     IEnumerator Start()
     {
+        adminButton.SetActive(
+            AdminManager.Instance.IsAdmin
+        );
+        
         yield return StartCoroutine(themeManager.LoadJSON());
 
         ThemeData currentTheme = themeManager.GetTheme();

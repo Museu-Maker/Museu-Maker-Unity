@@ -62,11 +62,15 @@ public class ArtCardUI : MonoBehaviour
                     if(art != null)
                     {
                         ArtVisualizer.Instance.Show(art);
+                        
+                        AdminPanel.Instance.EditArt(
+                            ThemeManager.Instance.year,
+                            art.id
+                        );
                     }
                 }
             )
         );
-
 
         GalleryUI ui =
             FindFirstObjectByType<GalleryUI>();

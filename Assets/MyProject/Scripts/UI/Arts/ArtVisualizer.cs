@@ -17,6 +17,9 @@ public class ArtVisualizer : MonoBehaviour
     [SerializeField] private TMP_Text author;
     [SerializeField] private GameObject infoButton;
     private ArtsManager artsManager => ArtsManager.Instance;
+    
+    [SerializeField]
+    private Button editButton;
     private void Awake()
     {
         Instance = this;
@@ -29,7 +32,9 @@ public class ArtVisualizer : MonoBehaviour
         string url = artsManager.GetImageURL(art.id);
 
         panel.SetActive(true);
-
+        editButton.gameObject.SetActive(
+            AdminManager.Instance.IsAdmin
+        );
         if (art.HasInfo)
         {
             infoButton.SetActive(true);
