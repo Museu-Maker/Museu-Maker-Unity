@@ -42,7 +42,7 @@ public class AdminPanel : MonoBehaviour
         }
 
 
-        panel.SetActive(true);
+        Open();
 
 
         uploadForm.EditArt(

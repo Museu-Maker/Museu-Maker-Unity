@@ -2,8 +2,10 @@ using UnityEngine;
 
 public class AdminShortcut : MonoBehaviour
 {
+    public static AdminShortcut Instance;
+
     [SerializeField]
-    private GameObject loginPanel;
+    public GameObject loginPanel;
 
 
     private void Update()

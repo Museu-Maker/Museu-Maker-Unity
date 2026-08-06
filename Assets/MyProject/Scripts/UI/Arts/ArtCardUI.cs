@@ -34,7 +34,7 @@ public class ArtCardUI : MonoBehaviour
                 url,
                 sprite =>
                 {
-                    if(sprite == null)
+                    if (sprite == null)
                     {
                         Destroy(gameObject);
                         return;
@@ -59,23 +59,30 @@ public class ArtCardUI : MonoBehaviour
                 {
                     Debug.Log($"Metadata recebido: {art}");
 
-                    if(art != null)
+                    if (art != null)
                     {
-                        ArtVisualizer.Instance.Show(art);
-                        
-                        AdminPanel.Instance.EditArt(
-                            ThemeManager.Instance.year,
-                            art.id
-                        );
+                        if (!AdminManager.Instance.IsAdmin)
+                        {
+                            ArtVisualizer.Instance.Show(art);
+                        }
+                        else
+                        {
+                            AdminPanel.Instance.EditArt(
+                                ThemeManager.Instance.year,
+                                art.id
+                            );
+                        }
                     }
                 }
             )
         );
 
-        GalleryUI ui =
-            FindFirstObjectByType<GalleryUI>();
 
+
+        GalleryUI ui =
+        FindFirstObjectByType<GalleryUI>();
 
         ui.gameObject.SetActive(false);
+
     }
 }

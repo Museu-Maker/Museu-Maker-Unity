@@ -7,11 +7,13 @@ public class AdminLoginPanel : MonoBehaviour
     [SerializeField]
     private TMP_InputField input;
 
+    [SerializeField]
+    public GameObject panel;
+
 
     private void OnEnable()
     {
         input.text = "";
-
         input.ActivateInputField();
     }
 
@@ -34,17 +36,18 @@ public class AdminLoginPanel : MonoBehaviour
 
         if(result)
         {
-            gameObject.SetActive(false);
+            Close();
+            Destroy(gameObject);
         }
         else
         {
-            gameObject.SetActive(false);
+            Close();
         }
     }
 
 
     public void Close()
     {
-        gameObject.SetActive(false);
+        panel.SetActive(false);
     }
 }
