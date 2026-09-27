@@ -2,175 +2,368 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Networking;
-using UnityEngine.Video;
 
 public class VideosManager : MonoBehaviour
 {
     public static VideosManager Instance;
-    private ThemeManager themeManager => ThemeManager.Instance;
 
-    private string baseURL = "https://alyssonsb.github.io/Museu-Maker-Assets/videos/";
+    private ThemeManager themeManager =>
+        ThemeManager.Instance;
 
-    private Dictionary<int, List<VideoIndexItem>> videosByYear = new();
-    private HashSet<int> loadedYears = new();
 
-    private Dictionary<string, Sprite> spriteCache = new();
+    private string apiURL =
+        "https://museu-maker-adminapi-t2pg.onrender.com/api/videos";
+
+
+    private Dictionary<int, List<VideoIndexItem>> videosByYear =
+        new();
+
+    private HashSet<int> loadedYears =
+        new();
+
+    private Dictionary<string, Sprite> spriteCache =
+        new();
+    
+    public bool IsYearLoaded(int year)
+    {
+        return loadedYears.Contains(year);
+    }
+
+    public bool IsCurrentYearLoaded()
+    {
+        return loadedYears.Contains(
+            themeManager.year
+        );
+    }
+    
     private void Awake()
     {
-        Cursor.lockState = CursorLockMode.None;
-
-        if (Instance == null)
-        {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-        else
+        if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
+            return;
         }
+
+        Instance = this;
     }
+    
+    // =========================================================
+    // INDEX
+    // =========================================================
 
     public IEnumerator LoadIndex()
     {
-        int year = themeManager.year;
+        int year =
+            themeManager.year;
 
         if (loadedYears.Contains(year))
             yield break;
 
-
         string url =
-            $"{baseURL}{year}/index.json";
+            $"{apiURL}/{year}";
 
+        Debug.Log(
+            $"Baixando índice de vídeos: {url}"
+        );
 
-        UnityWebRequest request =
-            UnityWebRequest.Get(url);
+        UnityWebRequest finalRequest = null;
 
+        yield return APIRequest.SendGet(
+            () =>
+            {
+                UnityWebRequest request =
+                    UnityWebRequest.Get(url);
 
-        yield return request.SendWebRequest();
+                request.timeout = 10;
 
+                return request;
+            },
+            "Carregando Lista...",
+            request =>
+            {
+                finalRequest = request;
+            }
+        );
 
-        if(request.result != UnityWebRequest.Result.Success)
+        if (
+            finalRequest == null ||
+            finalRequest.result !=
+            UnityWebRequest.Result.Success
+        )
         {
-            Debug.LogError(request.error);
+            Debug.LogError(
+                $"Erro ao carregar índice de vídeos:\n" +
+                $"{finalRequest?.error}"
+            );
+
             yield break;
         }
 
-
         VideoIndex index =
             JsonUtility.FromJson<VideoIndex>(
-                request.downloadHandler.text
+                finalRequest.downloadHandler.text
             );
 
+        if (
+            index == null ||
+            index.items == null
+        )
+        {
+            Debug.LogError(
+                "Índice de vídeos inválido."
+            );
+
+            yield break;
+        }
 
         videosByYear[year] =
-            new List<VideoIndexItem>(index.items);
-
+            new List<VideoIndexItem>(
+                index.items
+            );
 
         loadedYears.Add(year);
 
-
         Debug.Log(
-            $"Index {year} carregado com {index.items.Length} vídeos."
+            $"Index {year} carregado com " +
+            $"{index.items.Length} vídeos."
         );
     }
 
+
+    // =========================================================
+    // GET VIDEOS
+    // =========================================================
+
     public List<VideoIndexItem> GetVideos()
     {
-        if(videosByYear.ContainsKey(themeManager.year))
-            return videosByYear[themeManager.year];
+        if (
+            videosByYear.ContainsKey(
+                themeManager.year
+            )
+        )
+        {
+            return videosByYear[
+                themeManager.year
+            ];
+        }
 
 
         return new List<VideoIndexItem>();
     }
 
-    public IEnumerator LoadSprite(string url, System.Action<Sprite> callback)
+
+    // =========================================================
+    // URLS DA API
+    // =========================================================
+
+    public string GetThumbURL(string id)
+    {
+        return
+            $"{apiURL}/" +
+            $"{themeManager.year}/{id}/thumb";
+    }
+
+
+    public string GetMovieURL(string id)
+    {
+#if UNITY_STANDALONE_LINUX || UNITY_EDITOR_LINUX
+
+        return
+            $"{apiURL}/" +
+            $"{themeManager.year}/{id}/webm";
+
+#else
+
+    return
+        $"{apiURL}/" +
+        $"{themeManager.year}/{id}/mp4";
+
+#endif
+    }
+
+
+    public string GetMetadataURL(string id)
+    {
+        return
+            $"{apiURL}/" +
+            $"{themeManager.year}/{id}";
+    }
+
+
+    // =========================================================
+    // SPRITE
+    // =========================================================
+
+    public IEnumerator LoadSprite(
+        string url,
+        System.Action<Sprite> callback)
     {
         if (spriteCache.ContainsKey(url))
         {
-            callback?.Invoke(spriteCache[url]);
+            callback?.Invoke(
+                spriteCache[url]
+            );
 
             yield break;
         }
 
-        UnityWebRequest request = UnityWebRequestTexture.GetTexture(url);
+        UnityWebRequest finalRequest = null;
 
-        yield return request.SendWebRequest();
+        yield return APIRequest.SendGet(
+            () =>
+            {
+                UnityWebRequest request =
+                    UnityWebRequestTexture.GetTexture(url);
 
-        if (request.result != UnityWebRequest.Result.Success)
+                request.timeout = 15;
+
+                return request;
+            },
+            "Carregando Videos...",
+            request =>
+            {
+                finalRequest = request;
+            }
+        );
+
+        if (
+            finalRequest == null ||
+            finalRequest.result !=
+            UnityWebRequest.Result.Success
+        )
         {
-            Debug.LogError($"Erro ao carregar thumbnail:\n{url}\n{request.error}");
+            Debug.LogError(
+                $"Erro ao carregar thumbnail após várias tentativas:\n" +
+                $"{url}\n" +
+                $"{finalRequest?.error}"
+            );
 
             callback?.Invoke(null);
 
             yield break;
         }
 
-        Texture2D texture = DownloadHandlerTexture.GetContent(request);
+        Texture2D texture =
+            DownloadHandlerTexture.GetContent(
+                finalRequest
+            );
 
-        Sprite sprite = Sprite.Create(
-            texture,
-            new Rect(
-                0,
-                0,
-                texture.width,
-                texture.height
-            ),
-            new Vector2(0.5f, 0.5f)
-        );
+        Sprite sprite =
+            Sprite.Create(
+                texture,
+                new Rect(
+                    0,
+                    0,
+                    texture.width,
+                    texture.height
+                ),
+                new Vector2(
+                    0.5f,
+                    0.5f
+                )
+            );
 
-        spriteCache.Add(url, sprite);
+        spriteCache[url] = sprite;
 
         callback?.Invoke(sprite);
     }
+
+
+    // =========================================================
+    // METADATA
+    // =========================================================
+
     public IEnumerator LoadMetadata(
         string id,
         System.Action<VideoData> callback)
     {
-        string url = GetMetadataURL(id);
+        string url =
+            GetMetadataURL(id);
 
+        Debug.Log(
+            $"Baixando vídeo pela API: {url}"
+        );
 
-        UnityWebRequest request =
-            UnityWebRequest.Get(url);
+        UnityWebRequest finalRequest = null;
 
+        yield return APIRequest.SendGet(
+            () =>
+            {
+                UnityWebRequest request =
+                    UnityWebRequest.Get(url);
 
-        yield return request.SendWebRequest();
+                request.timeout = 10;
 
+                return request;
+            },
+            "Carregando Informações...",
+            request =>
+            {
+                finalRequest = request;
+            }
+        );
 
-        if(request.result != UnityWebRequest.Result.Success)
+        if (
+            finalRequest == null ||
+            finalRequest.result !=
+            UnityWebRequest.Result.Success
+        )
         {
-            Debug.LogError(request.error);
+            Debug.LogError(
+                $"Erro ao carregar metadata após várias tentativas:\n" +
+                $"{finalRequest?.error}"
+            );
+
             callback?.Invoke(null);
+
             yield break;
         }
 
+        VideoData data;
 
-        VideoData data =
-            JsonUtility.FromJson<VideoData>(
-                request.downloadHandler.text
+        try
+        {
+            data =
+                JsonUtility.FromJson<VideoData>(
+                    finalRequest.downloadHandler.text
+                );
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError(
+                $"Erro ao interpretar metadata do vídeo {id}:\n{e}"
             );
 
+            callback?.Invoke(null);
+
+            yield break;
+        }
+
+        if (data == null)
+        {
+            Debug.LogError(
+                $"Metadata vazia para o vídeo: {id}"
+            );
+
+            callback?.Invoke(null);
+
+            yield break;
+        }
 
         callback?.Invoke(data);
     }
+
+
+    // =========================================================
+    // CACHE
+    // =========================================================
+
     public void ClearCache()
     {
         spriteCache.Clear();
 
-        Debug.Log("Cache de vídeos limpo.");
-    }
-
-    public string GetThumbURL(string id)
-    {
-        return $"{baseURL}{themeManager.year}/{id}/thumb.jpg";
-    }
-    
-    public string GetMovieURL(string id)
-    {
-        return $"{baseURL}{themeManager.year}/{id}/movie.mp4";
-    }
-    
-    public string GetMetadataURL(string id)
-    {
-        return $"{baseURL}{themeManager.year}/{id}/metadata.json";
+        Debug.Log(
+            "Cache de vídeos limpo."
+        );
     }
 }

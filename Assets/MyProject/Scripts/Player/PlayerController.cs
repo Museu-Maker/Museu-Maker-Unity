@@ -1,7 +1,9 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using static UnityEngine.AudioSettings;
@@ -13,11 +15,13 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] public float speed = 20f;
     [SerializeField] private Joystick joystick;
+    [SerializeField] private AudioSource footstep;
 
     private Rigidbody2D rb;
     private Animator animator;
     private SpriteRenderer spritePlayer;
-
+    
+    private bool isWalking;
     private bool isMobile;
 
 
@@ -33,6 +37,15 @@ public class PlayerController : MonoBehaviour
         joystick.gameObject.SetActive(isMobile);
         Cursor.lockState = CursorLockMode.Locked;
     }
+
+    private void Update()
+    {
+        if(isWalking && !footstep.isPlaying)
+            footstep.Play();
+        else if(!isWalking && footstep.isPlaying)
+            footstep.Stop();
+    }
+
     void FixedUpdate()
     {
         HandleMovement();
@@ -40,11 +53,11 @@ public class PlayerController : MonoBehaviour
      
     public void HandleMovement()
     {
-        if ((Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D) || joystick.Horizontal > 0))
+        if ((Keyboard.current.rightArrowKey.IsPressed() || Keyboard.current.dKey.IsPressed() || joystick.Horizontal > 0))
         {
             MoveRight();
         }
-        else if ((Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A) || joystick.Horizontal < 0))
+        else if ((Keyboard.current.leftArrowKey.IsPressed() || Keyboard.current.aKey.IsPressed() || joystick.Horizontal < 0))
         {
             MoveLeft();
         }
@@ -55,19 +68,22 @@ public class PlayerController : MonoBehaviour
     }
     public void Idle()
     {
+        isWalking  = false;
         rb.linearVelocity = new Vector2(0f * speed, rb.linearVelocity.y);
-        animator.SetBool("Walking", false);
+        animator.SetBool("Walking", isWalking);
     }
     public void MoveRight()
     {
+        isWalking  = true;
         rb.linearVelocity = new Vector2(1f * speed, rb.linearVelocity.y);
-        animator.SetBool("Walking", true);
+        animator.SetBool("Walking", isWalking);
         isFliP(true);
     }
     public void MoveLeft()
     {
+        isWalking  = true;
         rb.linearVelocity = new Vector2(-1f * speed, rb.linearVelocity.y);
-        animator.SetBool("Walking", true);
+        animator.SetBool("Walking", isWalking);
         isFliP(false);
     }
     void isFliP(bool flip)

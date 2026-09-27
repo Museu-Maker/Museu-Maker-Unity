@@ -6,6 +6,7 @@ using UnityEngine.UI;
 public class ArtCardUI : MonoBehaviour
 {
     [SerializeField] private Image thumbnail;
+    [SerializeField] private Sprite defaultSprite;
     [SerializeField] private TMP_Text title;
 
     private ArtsManager artsManager => ArtsManager.Instance;
@@ -28,18 +29,22 @@ public class ArtCardUI : MonoBehaviour
                 : art.title;
 
 
-
         StartCoroutine(
             artsManager.LoadSprite(
                 url,
                 sprite =>
                 {
-                    if (sprite == null)
+                    if (sprite == null && !AdminManager.Instance.IsAdmin)
                     {
                         Destroy(gameObject);
                         return;
                     }
 
+                    if (sprite == null && AdminManager.Instance.IsAdmin)
+                    {
+                        thumbnail.sprite = defaultSprite;
+                        return;
+                    }
 
                     thumbnail.sprite = sprite;
                 }
@@ -52,37 +57,48 @@ public class ArtCardUI : MonoBehaviour
     {
         Debug.Log($"Abrindo arte: {artId}");
 
+        if (AdminManager.Instance.IsAdmin)
+        {
+            AdminPanel.Instance.EditArt(
+                ThemeManager.Instance.year,
+                artId
+            );
+
+            GalleryUI ui = FindFirstObjectByType<GalleryUI>();
+
+            if (ui != null)
+                ui.gameObject.SetActive(false);
+
+            return;
+        }
+
         artsManager.StartCoroutine(
             artsManager.LoadMetadata(
                 artId,
                 art =>
                 {
-                    Debug.Log($"Metadata recebido: {art}");
-
-                    if (art != null)
+                    if (art == null)
                     {
-                        if (!AdminManager.Instance.IsAdmin)
-                        {
-                            ArtVisualizer.Instance.Show(art);
-                        }
-                        else
-                        {
-                            AdminPanel.Instance.EditArt(
-                                ThemeManager.Instance.year,
-                                art.id
-                            );
-                        }
+                        Debug.LogError(
+                            $"Não foi possível carregar os dados da obra {artId}."
+                        );
+
+                        return;
                     }
+
+                    ArtVisualizer.Instance.Show(art);
                 }
             )
         );
 
+        GalleryUI gallery = FindFirstObjectByType<GalleryUI>();
 
+        if (gallery != null)
+            gallery.gameObject.SetActive(false);
+    }
 
-        GalleryUI ui =
-        FindFirstObjectByType<GalleryUI>();
-
-        ui.gameObject.SetActive(false);
-
+    void OnSucess()
+    {
+       Debug.Log("Arte Removida:" + artId);
     }
 }

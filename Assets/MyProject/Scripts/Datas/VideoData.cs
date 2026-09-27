@@ -2,14 +2,14 @@
 public class VideoData
 {
     public string id;
-    public string title = "";
-    public string description = "";
-    public string technique = "";
-    public string author = "";
-    public string link = "";
+    public int year;
+    public string title;
+    public string description;
+    public string author;
+    public string[] techniques;
+    public string mediaBase64;
 
     public bool HasInfo => !string.IsNullOrWhiteSpace(description);
-    public bool HasLink => !string.IsNullOrWhiteSpace(link);
 }
 
 [System.Serializable]

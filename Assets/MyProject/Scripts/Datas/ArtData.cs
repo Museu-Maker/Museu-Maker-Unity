@@ -2,11 +2,12 @@
 public class ArtData
 {
     public string id;
-    public string title = "";
-    public string description = "";
-    public string technique = "";
-    public string author = "";
-
+    public int year;
+    public string title;
+    public string description;
+    public string author;
+    public string[] techniques;
+    public string mediaBase64;
     public bool HasInfo => !string.IsNullOrWhiteSpace(title) || !string.IsNullOrWhiteSpace(description);
 }
 

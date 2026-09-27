@@ -1,28 +1,35 @@
 ﻿using System.Collections;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Networking;
 using UnityEngine.UI;
 
 public class ArtVisualizer : MonoBehaviour
 {
     public static ArtVisualizer Instance;
 
+    [Header("Painel")]
     [SerializeField] private GameObject panel;
+
+    [Header("Imagem")]
     [SerializeField] private Image image;
     [SerializeField] private Sprite defaultSprite;
+
+    [Header("Informações")]
     [SerializeField] private TMP_Text title;
     [SerializeField] private TMP_Text description;
-    [SerializeField] private TMP_Text technique;
     [SerializeField] private TMP_Text author;
     [SerializeField] private GameObject infoButton;
+
+    [Header("Técnicas")]
+    [SerializeField] private Transform techniquesContent;
+    [SerializeField] private GameObject techniquePrefab;
+
     private ArtsManager artsManager => ArtsManager.Instance;
-    
-    [SerializeField]
-    private Button editButton;
+
     private void Awake()
     {
         Instance = this;
+
         image.sprite = defaultSprite;
         panel.SetActive(false);
     }
@@ -32,44 +39,89 @@ public class ArtVisualizer : MonoBehaviour
         string url = artsManager.GetImageURL(art.id);
 
         panel.SetActive(true);
-        editButton.gameObject.SetActive(
-            AdminManager.Instance.IsAdmin
-        );
+
         if (art.HasInfo)
         {
             infoButton.SetActive(true);
+
             title.text = art.title;
-            description.text = $"{art.description}";
-            technique.text = $"<b>Técnica:</b> {art.technique}";
+            description.text = art.description;
             author.text = $"<b>Autor(es):</b> {art.author}";
+
+            LoadTechniques(art.techniques);
         }
         else
         {
             infoButton.SetActive(false);
+
+            ClearTechniques();
         }
 
+        StartCoroutine(
+            artsManager.LoadSprite(
+                url,
+                sprite =>
+                {
+                    if (sprite == null)
+                    {
+                        image.sprite = defaultSprite;
+                        return;
+                    }
 
-        StartCoroutine(artsManager.LoadSprite(url, sprite =>
+                    image.sprite = sprite;
+                }
+            )
+        );
+    }
+
+    private void LoadTechniques(string[] techniques)
+    {
+        ClearTechniques();
+
+        if (techniques == null)
+            return;
+
+        foreach (string technique in techniques)
         {
-            if (sprite == null)
+            if (string.IsNullOrWhiteSpace(technique))
+                continue;
+
+            GameObject obj = Instantiate(
+                techniquePrefab,
+                techniquesContent
+            );
+
+            TechniqueDisplayUI tag =
+                obj.GetComponent<TechniqueDisplayUI>();
+
+            if (tag != null)
             {
-                Destroy(gameObject);
-
-                return;
+                tag.Setup(technique);
             }
+        }
+    }
 
-            image.sprite = sprite;
-        })
-         );
+    private void ClearTechniques()
+    {
+        if (techniquesContent == null)
+            return;
+
+        foreach (Transform child in techniquesContent)
+        {
+            Destroy(child.gameObject);
+        }
     }
 
     public void Close()
     {
         panel.SetActive(false);
+
         title.text = null;
         description.text = null;
-        technique.text = null;
         author.text = null;
+
         image.sprite = defaultSprite;
+
+        ClearTechniques();
     }
 }

@@ -6,6 +6,7 @@ using UnityEngine.UI;
 public class VideoCardUI : MonoBehaviour
 {
     [SerializeField] private Image thumbnail;
+    [SerializeField] private Sprite defaultSprite;
     [SerializeField] private TMP_Text title;
     [SerializeField] private string link;
 
@@ -33,9 +34,14 @@ public class VideoCardUI : MonoBehaviour
                 url,
                 sprite =>
                 {
-                    if(sprite == null)
+                    if (sprite == null && !AdminManager.Instance.IsAdmin)
                     {
                         Destroy(gameObject);
+                        return;
+                    }
+                    if (sprite == null && AdminManager.Instance.IsAdmin)
+                    {
+                        thumbnail.sprite = defaultSprite;
                         return;
                     }
 
@@ -52,8 +58,20 @@ public class VideoCardUI : MonoBehaviour
                 videoId,
                 video =>
                 {
-                    if(video != null)
-                        VideoVisualizer.Instance.Show(video);
+                    if (video != null)
+                    {
+                        if (!AdminManager.Instance.IsAdmin)
+                        {
+                            VideoVisualizer.Instance.Show(video);
+                        }
+                        else
+                        {
+                            AdminPanel.Instance.EditVideo(
+                                ThemeManager.Instance.year,
+                                video.id
+                            );
+                        }
+                    }
                 }
             )
         );

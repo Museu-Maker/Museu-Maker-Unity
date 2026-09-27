@@ -147,7 +147,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   thumbnail: {fileID: 5472058271485830953}
+  defaultSprite: {fileID: 21300000, guid: 3948de977d2f5a047914baf0443cf625, type: 3}
   title: {fileID: 1685909387126560613}
+  link: 
 --- !u!1 &8498366594541206812
 GameObject:
   m_ObjectHideFlags: 0
@@ -240,7 +242,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 44.75
+  m_fontSize: 18
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1

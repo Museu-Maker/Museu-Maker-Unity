@@ -1,31 +1,31 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting.Antlr3.Runtime.Tree;
 using UnityEngine;
 using UnityEngine.Networking;
 
 public class ThemeManager : MonoBehaviour
 {
     public static ThemeManager Instance;
-    public int year;
 
-    private string jsonURL = "https://alyssonsb.github.io/Museu-Maker-Assets/themes.json";
+    public int year = 2024;
+
+    private string apiURL =
+        "https://museu-maker-adminapi-t2pg.onrender.com/api/catalog/themes";
 
     private Dictionary<int, ThemeData> themes = new();
+
     public bool IsLoaded { get; private set; }
+
     private void Awake()
     {
-        Cursor.lockState = CursorLockMode.None;
-
-        if (Instance != null)
+        if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
             return;
         }
 
-
         Instance = this;
-        DontDestroyOnLoad(gameObject);
     }
 
     public IEnumerator LoadJSON()
@@ -33,23 +33,79 @@ public class ThemeManager : MonoBehaviour
         if (IsLoaded)
             yield break;
 
-        UnityWebRequest request =
-            UnityWebRequest.Get(jsonURL);
+        Debug.Log(
+            $"Baixando temas pela API: {apiURL}"
+        );
 
-        yield return request.SendWebRequest();
+        UnityWebRequest finalRequest = null;
 
-        if (request.result != UnityWebRequest.Result.Success)
+        yield return APIRequest.SendGet(
+            () =>
+            {
+                UnityWebRequest request =
+                    UnityWebRequest.Get(apiURL);
+
+                request.timeout = 10;
+
+                return request;
+            },
+            "Carregando Temas...",
+            request =>
+            {
+                finalRequest = request;
+            }
+        );
+
+        if (
+            finalRequest == null ||
+            finalRequest.result !=
+            UnityWebRequest.Result.Success
+        )
         {
-            Debug.LogError(request.error);
+            Debug.LogError(
+                $"Erro ao carregar temas após várias tentativas:\n" +
+                $"{finalRequest?.error}"
+            );
 
             yield break;
         }
 
         string json =
-            request.downloadHandler.text;
+            finalRequest.downloadHandler.text;
 
-        ThemeList list =
-            JsonUtility.FromJson<ThemeList>(json);
+        Debug.Log(
+            $"Temas recebidos: {json}"
+        );
+
+        ThemeList list;
+
+        try
+        {
+            list =
+                JsonUtility.FromJson<ThemeList>(
+                    json
+                );
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError(
+                $"Erro ao interpretar temas:\n{e}"
+            );
+
+            yield break;
+        }
+
+        if (
+            list == null ||
+            list.themes == null
+        )
+        {
+            Debug.LogError(
+                "JSON de temas inválido."
+            );
+
+            yield break;
+        }
 
         foreach (ThemeData theme in list.themes)
         {
@@ -58,11 +114,12 @@ public class ThemeManager : MonoBehaviour
 
         IsLoaded = true;
 
-        Debug.Log($"Temas carregados: {themes.Count}");
-
-       
-
+        Debug.Log(
+            $"Temas carregados pela API: {themes.Count}"
+        );
     }
+
+
     public ThemeData GetTheme()
     {
         themes.TryGetValue(
@@ -72,5 +129,4 @@ public class ThemeManager : MonoBehaviour
 
         return theme;
     }
-
 }

@@ -1,5 +1,10 @@
+using System.Collections;
 using TMPro;
+using UnityEditor;
 using UnityEngine;
+using UnityEngine.Android;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 using UnityEngine.UI;
 using UnityEngine.Video;
 
@@ -7,64 +12,496 @@ public class VideoVisualizer : MonoBehaviour
 {
     public static VideoVisualizer Instance;
 
-    [SerializeField] private GameObject panel;
+    [Header("Painéis")] [SerializeField] private GameObject panel;
     [SerializeField] private GameObject infoPanel;
-    [SerializeField] private VideoPlayer player;
-    [SerializeField] private TMP_Text title;
+
+    [Header("Vídeo")] [SerializeField] private VideoPlayer player;
+    [SerializeField] private RectTransform screen;
+    [SerializeField] private RectTransform safeAreaRect;
+
+    [Header("Informações")] [SerializeField]
+    private TMP_Text title;
+
     [SerializeField] private TMP_Text description;
-    [SerializeField] private TMP_Text technique;
     [SerializeField] private TMP_Text author;
     [SerializeField] private GameObject infoButton;
-    [SerializeField] private GameObject linkButton;
-    private string link;
+    
+    [Header("Técnicas")]
+    [SerializeField] private Transform techniquesContent;
+    [SerializeField] private GameObject techniquePrefab;
+  
+
+    [Header("Controles")] [SerializeField] private Button playPauseButton;
+    [SerializeField] private Image playPauseImage;
+    [SerializeField] private Sprite[] playPauseSprites;
+
+    [SerializeField] private Slider progressSlider;
+    [SerializeField] private TMP_Text currentTimeText;
+    [SerializeField] private TMP_Text durationText;
+
+    [SerializeField] private Button backButton;
+    [SerializeField] private Button forwardButton;
+
+    [SerializeField] private TMP_Dropdown speedDropdown;
+
+    [SerializeField] private Slider volumeSlider;
+    [SerializeField] private TMP_Text volumeText;
+
+    [Header("Auto Hide")] [SerializeField] private GameObject controls;
+    [SerializeField] private float hideDelay = 2f;
+
+    private Vector2 lastMousePosition;
+    private float mouseIdleTime;
+    private bool controlsHidden;
+
+    private string link = "https://www.youtube.com/@maracartemaker/videos";
+
+    private bool isDraggingSlider;
+    private bool isPrepared;
+
     private VideosManager videosManager => VideosManager.Instance;
 
     private void Awake()
     {
         Instance = this;
+
         infoPanel.SetActive(false);
         panel.SetActive(false);
+
+        if (Application.isMobilePlatform)
+            lastMousePosition = Touchscreen.current.position.value;
+        else
+            lastMousePosition = Mouse.current.position.value;
+
+        Cursor.visible = true;
+
+        player.prepareCompleted += OnVideoPrepared;
+
+        // Eventos
+        progressSlider.onValueChanged.AddListener(OnProgressChanged);
+        volumeSlider.onValueChanged.AddListener(OnVolumeChanged);
+
+        if (speedDropdown != null)
+            speedDropdown.onValueChanged.AddListener(OnSpeedChanged);
+
+        // Valores iniciais
+        volumeSlider.value = 1f;
+
+        SetupSpeedDropdown();
+        UpdatePlayPauseButton(false);
+    }
+
+    private void Update()
+    {
+        if (!isPrepared || player == null)
+            return;
+
+        // =========================
+        // PROGRESSO DO VÍDEO
+        // =========================
+
+        if (!isDraggingSlider && player.length > 0)
+        {
+            progressSlider.value =
+                (float)(player.time / player.length);
+        }
+
+        currentTimeText.text = FormatTime(player.time);
+        durationText.text = FormatTime(player.length);
+
+
+        // =========================
+        // AUTO HIDE
+        // =========================
+
+        HandleMouseVisibility();
+    }
+
+    private void HandleMouseVisibility()
+    {
+        Vector2 currentMousePosition;
+        
+        if (Application.isMobilePlatform)
+            currentMousePosition = Touchscreen.current.position.value;
+        else
+            currentMousePosition = Mouse.current.position.value;
+
+
+        // Mouse se moveu
+        if (currentMousePosition != lastMousePosition)
+        {
+            lastMousePosition = currentMousePosition;
+            mouseIdleTime = 0f;
+
+            ShowControls();
+
+            return;
+        }
+
+        // Mouse parado
+        mouseIdleTime += Time.unscaledDeltaTime;
+
+        if (mouseIdleTime >= hideDelay && !controlsHidden)
+        {
+            HideControls();
+        }
+    }
+
+    public void HideControls()
+    {
+        if (controls == null)
+            return;
+
+        controls.SetActive(false);
+
+        Cursor.visible = false;
+
+        controlsHidden = true;
+    }
+
+    public void ShowControls()
+    {
+        if (controls == null)
+            return;
+
+        controls.SetActive(true);
+
+        Cursor.visible = true;
+
+        controlsHidden = false;
+        mouseIdleTime = 0f;
+    }
+
+    private void OnVideoPrepared(VideoPlayer vp)
+    {
+        isPrepared = true;
+
+        FitVideoToScreen();
+
+        progressSlider.value = 0f;
+        currentTimeText.text = "00:00";
+        durationText.text = FormatTime(vp.length);
+
+        vp.Play();
+
+        AudioManager.Instance.TogglePlayMusic();
+
+        UpdatePlayPauseButton(true);
+    }
+
+    private void FitVideoToScreen()
+    {
+        if (safeAreaRect == null)
+            return;
+
+        float videoWidth = player.width;
+        float videoHeight = player.height;
+
+        if (videoWidth <= 0 || videoHeight <= 0)
+            return;
+
+        float videoAspect = videoWidth / videoHeight;
+
+        float availableWidth = safeAreaRect.rect.width;
+        float availableHeight = safeAreaRect.rect.height;
+
+        float availableAspect = availableWidth / availableHeight;
+
+        float newWidth;
+        float newHeight;
+
+        if (availableAspect > videoAspect)
+        {
+            // Usa toda a altura disponível
+            newHeight = availableHeight;
+            newWidth = newHeight * videoAspect;
+        }
+        else
+        {
+            // Usa toda a largura disponível
+            newWidth = availableWidth;
+            newHeight = newWidth / videoAspect;
+        }
+
+        screen.anchorMin = new Vector2(0.5f, 0.5f);
+        screen.anchorMax = new Vector2(0.5f, 0.5f);
+        screen.pivot = new Vector2(0.5f, 0.5f);
+
+        screen.sizeDelta = new Vector2(newWidth, newHeight);
+        screen.anchoredPosition = Vector2.zero;
     }
 
     public void Show(VideoData video)
     {
         panel.SetActive(true);
 
+        isPrepared = false;
+
+        player.Stop();
         player.url = videosManager.GetMovieURL(video.id);
 
-        player.prepareCompleted += vp => { vp.Play(); };
+        // Reset dos controles
+        progressSlider.value = 0f;
+        currentTimeText.text = "00:00";
+        durationText.text = "00:00";
+
+        player.playbackSpeed = 1f;
+
+        if (speedDropdown != null)
+            speedDropdown.value = 2; // 1x
 
         if (video.HasInfo)
         {
             infoButton.SetActive(true);
+
             title.text = video.title;
-            description.text = $"{video.description}";
-            technique.text = $"<b>Técnica:</b> {video.technique}";
+            description.text = video.description;
+           LoadTechniques(video.techniques);
             author.text = $"<b>Autor(es):</b> {video.author}";
-            if(video.HasLink)
-                linkButton.SetActive(true);
         }
         else
         {
             infoButton.SetActive(false);
         }
+
+        player.Prepare();
+    }
+    
+    private void LoadTechniques(string[] techniques)
+    {
+        ClearTechniques();
+
+        if (techniques == null)
+            return;
+
+        foreach (string technique in techniques)
+        {
+            if (string.IsNullOrWhiteSpace(technique))
+                continue;
+
+            GameObject obj = Instantiate(
+                techniquePrefab,
+                techniquesContent
+            );
+
+            TechniqueDisplayUI tag =
+                obj.GetComponent<TechniqueDisplayUI>();
+
+            if (tag != null)
+            {
+                tag.Setup(technique);
+            }
+        }
+    }
+
+    private void ClearTechniques()
+    {
+        if (techniquesContent == null)
+            return;
+
+        foreach (Transform child in techniquesContent)
+        {
+            Destroy(child.gameObject);
+        }
     }
 
     public void Close()
     {
+        player.Stop();
+
+        isPrepared = false;
+
         panel.SetActive(false);
+        infoPanel.SetActive(false);
+
         player.url = null;
+
         title.text = null;
         description.text = null;
-        technique.text = null;
+        ClearTechniques();
         author.text = null;
+
         infoButton.SetActive(false);
-        linkButton.SetActive(false);
+
+        progressSlider.value = 0f;
+        currentTimeText.text = "00:00";
+        durationText.text = "00:00";
+
+        UpdatePlayPauseButton(false);
+
+        ShowControls();
+        Cursor.visible = true;
+
+
+        AudioManager.Instance.TogglePlayMusic();
     }
+
+    // =========================================================
+    // PLAY / PAUSE
+    // =========================================================
+
+    public void TogglePlayPause()
+    {
+        if (!isPrepared)
+            return;
+
+        if (player.isPlaying)
+        {
+            player.Pause();
+            UpdatePlayPauseButton(false);
+        }
+        else
+        {
+            player.Play();
+            UpdatePlayPauseButton(true);
+        }
+    }
+
+    private void UpdatePlayPauseButton(bool playing)
+    {
+        if (playPauseImage == null)
+            return;
+
+        playPauseImage.sprite = playing ? playPauseSprites[0] : playPauseSprites[1];
+    }
+
+    // =========================================================
+    // AVANÇAR / VOLTAR
+    // =========================================================
+
+    public void SkipForward()
+    {
+        if (!isPrepared)
+            return;
+
+        player.time = Mathf.Min(
+            (float)(player.time + 10f),
+            (float)player.length
+        );
+    }
+
+    public void SkipBackward()
+    {
+        if (!isPrepared)
+            return;
+
+        player.time = Mathf.Max(
+            (float)(player.time - 10f),
+            0f
+        );
+    }
+
+    // =========================================================
+    // BARRA DE PROGRESSO
+    // =========================================================
+
+    public void StartDraggingProgress()
+    {
+        isDraggingSlider = true;
+    }
+
+    public void StopDraggingProgress()
+    {
+        isDraggingSlider = false;
+
+        if (!isPrepared || player.length <= 0)
+            return;
+
+        player.time = progressSlider.value * player.length;
+    }
+
+    private void OnProgressChanged(float value)
+    {
+        if (!isDraggingSlider || !isPrepared)
+            return;
+
+        double time = value * player.length;
+
+        currentTimeText.text = FormatTime(time);
+    }
+
+    // =========================================================
+    // VELOCIDADE
+    // =========================================================
+
+    private void SetupSpeedDropdown()
+    {
+        if (speedDropdown == null)
+            return;
+
+        speedDropdown.ClearOptions();
+
+        speedDropdown.AddOptions(new System.Collections.Generic.List<string>
+        {
+            "0.5x",
+            "0.75x",
+            "1x",
+            "1.25x",
+            "1.5x",
+            "2x"
+        });
+
+        speedDropdown.value = 2;
+    }
+
+    private void OnSpeedChanged(int index)
+    {
+        if (!isPrepared)
+            return;
+
+        switch (index)
+        {
+            case 0:
+                player.playbackSpeed = 0.5f;
+                break;
+
+            case 1:
+                player.playbackSpeed = 0.75f;
+                break;
+
+            case 2:
+                player.playbackSpeed = 1f;
+                break;
+
+            case 3:
+                player.playbackSpeed = 1.25f;
+                break;
+
+            case 4:
+                player.playbackSpeed = 1.5f;
+                break;
+
+            case 5:
+                player.playbackSpeed = 2f;
+                break;
+        }
+    }
+
+    // =========================================================
+    // VOLUME
+    // =========================================================
+
+    private void OnVolumeChanged(float value)
+    {
+        if (player == null)
+            return;
+
+        player.SetDirectAudioVolume(0, value);
+
+        if (volumeText != null)
+        {
+            volumeText.text = $"{Mathf.RoundToInt(value * 100)}%";
+        }
+    }
+
+
+    // =========================================================
+    // INFO
+    // =========================================================
 
     public void ToggleInfoPanel()
     {
-        if(infoPanel.activeSelf)
+        if (infoPanel.activeSelf)
             infoPanel.SetActive(false);
         else
             infoPanel.SetActive(true);
@@ -72,6 +509,28 @@ public class VideoVisualizer : MonoBehaviour
 
     public void OpenURL()
     {
-        Application.OpenURL(link);
+        if (!string.IsNullOrEmpty(link))
+            Application.OpenURL(link);
+    }
+
+    // =========================================================
+    // UTIL
+    // =========================================================
+
+    private string FormatTime(double seconds)
+    {
+        if (double.IsNaN(seconds) || seconds < 0)
+            return "00:00";
+
+        int totalSeconds = Mathf.FloorToInt((float)seconds);
+
+        int hours = totalSeconds / 3600;
+        int minutes = (totalSeconds % 3600) / 60;
+        int secs = totalSeconds % 60;
+
+        if (hours > 0)
+            return $"{hours:00}:{minutes:00}:{secs:00}";
+
+        return $"{minutes:00}:{secs:00}";
     }
 }
