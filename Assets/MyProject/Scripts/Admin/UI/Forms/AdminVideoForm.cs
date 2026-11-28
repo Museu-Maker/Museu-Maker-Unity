@@ -55,10 +55,14 @@ public class AdminVideoForm : MonoBehaviour, ITechniqueOwner
     [SerializeField]
     private TMP_Text uploadButtonText;
 
+    [Header("Audiodescrição")]
+    [SerializeField] private TMP_Text audioFileInfo;
+
 
     private readonly List<string> techniques = new();
 
     private byte[] selectedVideoBytes;
+    private byte[] selectedAudioBytes;
 
     private byte[] selectedThumbBytes;
     private byte[] currentThumbBytes;
@@ -136,6 +140,7 @@ public class AdminVideoForm : MonoBehaviour, ITechniqueOwner
                     editingId,
                     selectedVideoBytes,
                     selectedThumbBytes,
+                    selectedAudioBytes,
                     data,
                     ClearForm
                 )
@@ -179,6 +184,7 @@ public class AdminVideoForm : MonoBehaviour, ITechniqueOwner
             AdminVideoService.Instance.UploadVideo(
                 selectedVideoBytes,
                 selectedThumbBytes,
+                selectedAudioBytes,
                 data,
                 ClearForm
             )
@@ -398,6 +404,19 @@ public class AdminVideoForm : MonoBehaviour, ITechniqueOwner
         );
     }
 
+    public void SelectAudioDescription()
+    {
+        FilePicker.Instance.PickAudio(LoadAudioDescription);
+    }
+
+    private void LoadAudioDescription(string path)
+    {
+        selectedAudioBytes = File.ReadAllBytes(path);
+
+        if (audioFileInfo != null)
+            audioFileInfo.text = new FileInfo(path).Name;
+    }
+
 
     private void LoadVideo(
         string path)
@@ -585,6 +604,7 @@ public class AdminVideoForm : MonoBehaviour, ITechniqueOwner
 
 
         selectedVideoBytes = null;
+        selectedAudioBytes = null;
 
         selectedThumbBytes = null;
 
@@ -594,6 +614,9 @@ public class AdminVideoForm : MonoBehaviour, ITechniqueOwner
 
         if (videoFileInfo != null)
             videoFileInfo.text = "";
+
+        if (audioFileInfo != null)
+            audioFileInfo.text = "";
 
         Debug.Log(
             "Formulário de vídeo limpo."

@@ -12,4 +12,5 @@ public class VideoDetailResponse
     public List<string> techniques = new();
 
     public string mediaBase64;
+    public bool hasAudioDescription;
 }

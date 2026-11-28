@@ -8,8 +8,10 @@ public class VideoData
     public string author;
     public string[] techniques;
     public string mediaBase64;
+    public bool hasAudioDescription;
+    public bool hasInformation;
 
-    public bool HasInfo => !string.IsNullOrWhiteSpace(description);
+    public bool HasInfo => hasInformation;
 }
 
 [System.Serializable]

@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 using UnityEngine.UI;
 using UnityEngine.Video;
+using UnityEngine.Networking;
 
 public class VideoVisualizer : MonoBehaviour
 {
@@ -25,6 +26,13 @@ public class VideoVisualizer : MonoBehaviour
     [SerializeField] private TMP_Text description;
     [SerializeField] private TMP_Text author;
     [SerializeField] private GameObject infoButton;
+
+    [Header("Audiodescrição")]
+    [SerializeField] private GameObject audioDescriptionControls;
+    [SerializeField] private Image audioDescriptionButtonImage;
+    [SerializeField] private Sprite[] audioDescriptionPlayPauseSprites;
+    [SerializeField] private Slider audioDescriptionSlider;
+    [SerializeField] private TMP_Text audioDescriptionTime;
     
     [Header("Técnicas")]
     [SerializeField] private Transform techniquesContent;
@@ -60,6 +68,9 @@ public class VideoVisualizer : MonoBehaviour
     private bool isPrepared;
 
     private VideosManager videosManager => VideosManager.Instance;
+    private string audioDescriptionUrl;
+    private bool hasAudioDescription;
+    private bool resumeVideoAfterNarration;
 
     private void Awake()
     {
@@ -67,6 +78,7 @@ public class VideoVisualizer : MonoBehaviour
 
         infoPanel.SetActive(false);
         panel.SetActive(false);
+        SetAudioDescriptionControls(false);
 
         if (Application.isMobilePlatform)
             lastMousePosition = Touchscreen.current.position.value;
@@ -89,6 +101,16 @@ public class VideoVisualizer : MonoBehaviour
 
         SetupSpeedDropdown();
         UpdatePlayPauseButton(false);
+    }
+
+    private void OnEnable()
+    {
+        AudioManager.OnNarrationPlaybackChanged += OnNarrationPlaybackChanged;
+    }
+
+    private void OnDisable()
+    {
+        AudioManager.OnNarrationPlaybackChanged -= OnNarrationPlaybackChanged;
     }
 
     private void Update()
@@ -115,6 +137,8 @@ public class VideoVisualizer : MonoBehaviour
         // =========================
 
         HandleMouseVisibility();
+
+        UpdateAudioDescriptionProgress();
     }
 
     private void HandleMouseVisibility()
@@ -239,6 +263,10 @@ public class VideoVisualizer : MonoBehaviour
 
         player.Stop();
         player.url = videosManager.GetMovieURL(video.id);
+        AudioManager.Instance?.StopNarration();
+        hasAudioDescription = video.hasAudioDescription;
+        audioDescriptionUrl = hasAudioDescription ? videosManager.GetAudioDescriptionURL(video.id) : "";
+        SetAudioDescriptionControls(hasAudioDescription);
 
         // Reset dos controles
         progressSlider.value = 0f;
@@ -307,6 +335,8 @@ public class VideoVisualizer : MonoBehaviour
 
     public void Close()
     {
+        AudioManager.Instance?.StopNarration();
+        ResetAudioDescriptionProgress();
         player.Stop();
 
         isPrepared = false;
@@ -334,6 +364,91 @@ public class VideoVisualizer : MonoBehaviour
 
 
         AudioManager.Instance.TogglePlayMusic();
+    }
+
+    public void ToggleAudioDescription()
+    {
+        AudioSource source = AudioManager.Instance?.NarrationSource;
+        if (!hasAudioDescription || source == null)
+            return;
+
+        if (source.isPlaying)
+        {
+            AudioManager.Instance.StopNarration();
+            ResetAudioDescriptionProgress();
+            return;
+        }
+
+        resumeVideoAfterNarration = isPrepared && player.isPlaying;
+
+        if (resumeVideoAfterNarration)
+            player.Pause();
+
+        StartCoroutine(LoadAndPlayAudioDescription());
+    }
+
+    private IEnumerator LoadAndPlayAudioDescription()
+    {
+        using UnityWebRequest request = UnityWebRequestMultimedia.GetAudioClip(audioDescriptionUrl, AudioType.MPEG);
+        ((DownloadHandlerAudioClip)request.downloadHandler).streamAudio = true;
+        yield return request.SendWebRequest();
+
+        if (request.result != UnityWebRequest.Result.Success)
+        {
+            Debug.LogError($"Erro ao carregar audiodescrição: {request.error}");
+            yield break;
+        }
+
+        AudioManager.Instance?.PlayNarration(DownloadHandlerAudioClip.GetContent(request));
+    }
+
+    private void UpdateAudioDescriptionProgress()
+    {
+        AudioSource source = AudioManager.Instance?.NarrationSource;
+        if (source == null || source.clip == null || !source.isPlaying)
+            return;
+
+        if (audioDescriptionSlider != null)
+            audioDescriptionSlider.value = source.time / source.clip.length;
+        if (audioDescriptionTime != null)
+            audioDescriptionTime.text = FormatTime(source.clip.length - source.time);
+    }
+
+    private void SetAudioDescriptionControls(bool visible)
+    {
+        if (audioDescriptionControls != null)
+            audioDescriptionControls.SetActive(visible);
+        ResetAudioDescriptionProgress();
+        UpdateAudioDescriptionButton(false);
+    }
+
+    private void ResetAudioDescriptionProgress()
+    {
+        if (audioDescriptionSlider != null)
+            audioDescriptionSlider.value = 0f;
+        if (audioDescriptionTime != null)
+            audioDescriptionTime.text = "00:00";
+    }
+
+    private void OnNarrationPlaybackChanged(bool isPlaying)
+    {
+        UpdateAudioDescriptionButton(isPlaying);
+
+        if (!isPlaying && resumeVideoAfterNarration && isPrepared)
+        {
+            player.Play();
+            resumeVideoAfterNarration = false;
+        }
+    }
+
+    private void UpdateAudioDescriptionButton(bool isPlaying)
+    {
+        if (audioDescriptionButtonImage == null || audioDescriptionPlayPauseSprites == null || audioDescriptionPlayPauseSprites.Length < 2)
+            return;
+
+        audioDescriptionButtonImage.sprite = isPlaying
+            ? audioDescriptionPlayPauseSprites[0]
+            : audioDescriptionPlayPauseSprites[1];
     }
 
     // =========================================================

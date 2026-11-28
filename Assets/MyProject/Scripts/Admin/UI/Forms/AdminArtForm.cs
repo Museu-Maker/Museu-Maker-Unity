@@ -56,10 +56,14 @@ public class AdminArtForm : MonoBehaviour, ITechniqueOwner
     [SerializeField]
     private TMP_Text uploadButtonText;
 
+    [Header("Audiodescrição")]
+    [SerializeField] private TMP_Text audioFileInfo;
+
 
     private readonly List<string> techniques = new();
 
     private byte[] selectedImageBytes;
+    private byte[] selectedAudioBytes;
     private byte[] currentImageBytes;
 
     private bool editing;
@@ -137,6 +141,7 @@ public class AdminArtForm : MonoBehaviour, ITechniqueOwner
                     editingYear,
                     editingId,
                     imageToUpload,
+                    selectedAudioBytes,
                     data,
                     ClearForm
                 )
@@ -166,6 +171,7 @@ public class AdminArtForm : MonoBehaviour, ITechniqueOwner
         StartCoroutine(
             AdminArtService.Instance.UploadArt(
                 imageToUpload,
+                selectedAudioBytes,
                 data,
                 ClearForm
             )
@@ -404,6 +410,19 @@ public class AdminArtForm : MonoBehaviour, ITechniqueOwner
         FilePicker.Instance.PickImage(
             LoadImage
         );
+    }
+
+    public void SelectAudioDescription()
+    {
+        FilePicker.Instance.PickAudio(LoadAudioDescription);
+    }
+
+    private void LoadAudioDescription(string path)
+    {
+        selectedAudioBytes = File.ReadAllBytes(path);
+
+        if (audioFileInfo != null)
+            audioFileInfo.text = new FileInfo(path).Name;
     }
 
 
@@ -708,6 +727,10 @@ public class AdminArtForm : MonoBehaviour, ITechniqueOwner
         }
 
         selectedImageBytes = null;
+        selectedAudioBytes = null;
+
+        if (audioFileInfo != null)
+            audioFileInfo.text = "";
 
         currentImageBytes = null;
 

@@ -70,6 +70,7 @@ public class AdminVideoService : MonoBehaviour
     public IEnumerator UploadVideo(
         byte[] video,
         byte[] thumb,
+        byte[] audioDescription,
         UploadFormData data,
         System.Action onSuccess)
     {
@@ -83,6 +84,9 @@ public class AdminVideoService : MonoBehaviour
             "movie.mp4",
             "video/mp4"
         );
+
+        if (audioDescription != null && audioDescription.Length > 0)
+            form.AddBinaryData("audioDescription", audioDescription, "audio-description.mp3", "audio/mpeg");
 
 
         // THUMBNAIL
@@ -145,6 +149,7 @@ public class AdminVideoService : MonoBehaviour
         string id,
         byte[] video,
         byte[] thumb,
+        byte[] audioDescription,
         UploadFormData data,
         System.Action onSuccess)
     {
@@ -237,6 +242,9 @@ public class AdminVideoService : MonoBehaviour
                 )
             );
         }
+
+        if (audioDescription != null && audioDescription.Length > 0)
+            sections.Add(new MultipartFormFileSection("audioDescription", audioDescription, "audio-description.mp3", "audio/mpeg"));
 
 
         // =====================================================

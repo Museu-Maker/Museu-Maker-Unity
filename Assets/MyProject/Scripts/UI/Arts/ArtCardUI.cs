@@ -9,6 +9,10 @@ public class ArtCardUI : MonoBehaviour
     [SerializeField] private Sprite defaultSprite;
     [SerializeField] private TMP_Text title;
 
+    [Header("Indicadores")]
+    [SerializeField] private GameObject informationIcon;
+    [SerializeField] private GameObject audioDescriptionIcon;
+
     private ArtsManager artsManager => ArtsManager.Instance;
 
     private string artId;
@@ -17,6 +21,8 @@ public class ArtCardUI : MonoBehaviour
     public void Setting(ArtIndexItem art)
     {
         artId = art.id;
+
+        SetIndicators(false, false);
 
 
         string url =
@@ -50,6 +56,20 @@ public class ArtCardUI : MonoBehaviour
                 }
             )
         );
+
+        SetIndicators(
+            art.hasInformation,
+            art.hasAudioDescription
+        );
+    }
+
+    private void SetIndicators(bool hasInformation, bool hasAudioDescription)
+    {
+        if (informationIcon != null)
+            informationIcon.SetActive(hasInformation);
+
+        if (audioDescriptionIcon != null)
+            audioDescriptionIcon.SetActive(hasAudioDescription);
     }
 
 

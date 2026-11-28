@@ -67,6 +67,7 @@ public class AdminArtService : MonoBehaviour
 
     public IEnumerator UploadArt(
         byte[] image,
+        byte[] audioDescription,
         UploadFormData data,
         System.Action onSuccess)
     {
@@ -79,6 +80,9 @@ public class AdminArtService : MonoBehaviour
             "image.jpg",
             "image/jpeg"
         );
+
+        if (audioDescription != null && audioDescription.Length > 0)
+            form.AddBinaryData("audioDescription", audioDescription, "audio-description.mp3", "audio/mpeg");
 
 
         AddFields(
@@ -132,6 +136,7 @@ public class AdminArtService : MonoBehaviour
         int year,
         string id,
         byte[] image,
+        byte[] audioDescription,
         UploadFormData data,
         System.Action onSuccess)
     {
@@ -204,6 +209,9 @@ public class AdminArtService : MonoBehaviour
                 )
             );
         }
+
+        if (audioDescription != null && audioDescription.Length > 0)
+            sections.Add(new MultipartFormFileSection("audioDescription", audioDescription, "audio-description.mp3", "audio/mpeg"));
 
 
         // PUT /api/arts/{year}/{id}

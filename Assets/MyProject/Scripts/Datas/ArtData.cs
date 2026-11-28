@@ -8,7 +8,9 @@ public class ArtData
     public string author;
     public string[] techniques;
     public string mediaBase64;
-    public bool HasInfo => !string.IsNullOrWhiteSpace(title) || !string.IsNullOrWhiteSpace(description);
+    public bool hasAudioDescription;
+    public bool hasInformation;
+    public bool HasInfo => hasInformation;
 }
 
 [System.Serializable]

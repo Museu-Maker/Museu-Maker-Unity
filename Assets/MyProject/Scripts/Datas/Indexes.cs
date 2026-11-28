@@ -7,6 +7,8 @@ public class ArtIndexItem
 {
     public string id;
     public string title;
+    public bool hasInformation;
+    public bool hasAudioDescription;
 }
 
 
@@ -22,6 +24,8 @@ public class VideoIndexItem
 {
     public string id;
     public string title;
+    public bool hasInformation;
+    public bool hasAudioDescription;
 }
 
 

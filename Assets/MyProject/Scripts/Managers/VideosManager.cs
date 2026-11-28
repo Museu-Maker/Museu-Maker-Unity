@@ -189,6 +189,11 @@ public class VideosManager : MonoBehaviour
             $"{themeManager.year}/{id}";
     }
 
+    public string GetAudioDescriptionURL(string id)
+    {
+        return $"{apiURL}/{themeManager.year}/{id}/audio-description";
+    }
+
 
     // =========================================================
     // SPRITE

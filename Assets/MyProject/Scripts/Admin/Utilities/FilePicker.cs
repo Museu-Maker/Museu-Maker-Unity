@@ -49,4 +49,17 @@ public class FilePicker : MonoBehaviour
             callback?.Invoke(paths[0]);
         }
     }
+
+    public void PickAudio(System.Action<string> callback)
+    {
+        var paths = StandaloneFileBrowser.OpenFilePanel(
+            "Selecionar audiodescrição",
+            "",
+            "mp3",
+            false
+        );
+
+        if(paths.Length > 0)
+            callback?.Invoke(paths[0]);
+    }
 }

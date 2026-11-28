@@ -10,6 +10,10 @@ public class VideoCardUI : MonoBehaviour
     [SerializeField] private TMP_Text title;
     [SerializeField] private string link;
 
+    [Header("Indicadores")]
+    [SerializeField] private GameObject informationIcon;
+    [SerializeField] private GameObject audioDescriptionIcon;
+
     private VideosManager videosManager => VideosManager.Instance; 
 
     private string videoId;
@@ -17,6 +21,8 @@ public class VideoCardUI : MonoBehaviour
     public void Setting(VideoIndexItem video)
     {
         videoId = video.id;
+
+        SetIndicators(false, false);
 
 
         string url =
@@ -49,6 +55,20 @@ public class VideoCardUI : MonoBehaviour
                 }
             )
         );
+
+        SetIndicators(
+            video.hasInformation,
+            video.hasAudioDescription
+        );
+    }
+
+    private void SetIndicators(bool hasInformation, bool hasAudioDescription)
+    {
+        if (informationIcon != null)
+            informationIcon.SetActive(hasInformation);
+
+        if (audioDescriptionIcon != null)
+            audioDescriptionIcon.SetActive(hasAudioDescription);
     }
 
     public void Open()

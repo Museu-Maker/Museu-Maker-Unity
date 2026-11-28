@@ -145,6 +145,11 @@ public class ArtsManager : MonoBehaviour
         return $"{apiURL}/{themeManager.year}/{id}/image";
     }
 
+    public string GetAudioDescriptionURL(string id)
+    {
+        return $"{apiURL}/{themeManager.year}/{id}/audio-description";
+    }
+
 
     // =========================================================
     // GET ARTS

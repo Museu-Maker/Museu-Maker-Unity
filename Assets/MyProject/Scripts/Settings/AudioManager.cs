@@ -9,6 +9,7 @@ using UnityEngine.InputSystem;
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get; private set; }
+    public static event Action<bool> OnNarrationPlaybackChanged;
 
     [Header("Music")] public AudioClip backgroundMusic;
     public float musicVolume = 0.6f;
@@ -17,6 +18,10 @@ public class AudioManager : MonoBehaviour
     [Header("SFX")] public AudioClip clickClip;
     public float sfxVolume = 1f;
     private AudioSource sfxSource;
+    private AudioSource narrationSource;
+    private bool narrationIsPlaying;
+
+    public AudioSource NarrationSource => narrationSource;
 
 
     void Awake()
@@ -38,12 +43,21 @@ public class AudioManager : MonoBehaviour
         sfxSource.playOnAwake = false;
         sfxSource.loop = false;
         sfxSource.volume = sfxVolume;
+
+        narrationSource = gameObject.AddComponent<AudioSource>();
+        narrationSource.playOnAwake = false;
+        narrationSource.loop = false;
+        narrationSource.spatialBlend = 0f;
+        narrationSource.ignoreListenerPause = true;
     }
 
     private void Update()
     {
         if (Mouse.current.leftButton.wasPressedThisFrame && Cursor.lockState == CursorLockMode.None)
             PlayOneShot(clickClip);
+
+        if (narrationIsPlaying && narrationSource != null && !narrationSource.isPlaying)
+            SetNarrationPlayback(false);
     }
 
     void Start()
@@ -73,8 +87,9 @@ public class AudioManager : MonoBehaviour
             sfx = VolumeManager.Instance.sfxVolume;
         }
 
-        if (musicSource != null) musicSource.volume = master * music;
-        if (sfxSource != null) sfxSource.volume = master * sfx;
+        if (musicSource != null) musicSource.volume = narrationIsPlaying ? 0f : master * music;
+        if (sfxSource != null) sfxSource.volume = narrationIsPlaying ? 0f : master * sfx;
+        if (narrationSource != null) narrationSource.volume = master;
     }
 
     public void TogglePlayMusic()
@@ -88,5 +103,35 @@ public class AudioManager : MonoBehaviour
     public void PlayOneShot(AudioClip clip)
     {
         if (sfxSource != null && clip != null) sfxSource.PlayOneShot(clip);
+    }
+
+    public void PlayNarration(AudioClip clip)
+    {
+        if (narrationSource == null || clip == null)
+            return;
+
+        narrationSource.Stop();
+        narrationSource.clip = clip;
+        narrationSource.Play();
+        SetNarrationPlayback(true);
+    }
+
+    public void StopNarration()
+    {
+        if (narrationSource != null)
+            narrationSource.Stop();
+
+        SetNarrationPlayback(false);
+    }
+
+    private void SetNarrationPlayback(bool isPlaying)
+    {
+        if (narrationIsPlaying == isPlaying)
+            return;
+
+        narrationIsPlaying = isPlaying;
+        AudioListener.pause = isPlaying;
+        ApplySettingsFromSettingsManager();
+        OnNarrationPlaybackChanged?.Invoke(isPlaying);
     }
 }
