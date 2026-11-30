@@ -98,7 +98,7 @@ public class VideoCardUI : MonoBehaviour
 
 
         CinemaUI ui =
-            FindFirstObjectByType<CinemaUI>();
+            FindAnyObjectByType<CinemaUI>();
 
 
         ui.gameObject.SetActive(false);

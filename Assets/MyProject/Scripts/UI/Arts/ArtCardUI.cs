@@ -84,7 +84,7 @@ public class ArtCardUI : MonoBehaviour
                 artId
             );
 
-            GalleryUI ui = FindFirstObjectByType<GalleryUI>();
+            GalleryUI ui = FindAnyObjectByType<GalleryUI>();
 
             if (ui != null)
                 ui.gameObject.SetActive(false);
@@ -111,7 +111,7 @@ public class ArtCardUI : MonoBehaviour
             )
         );
 
-        GalleryUI gallery = FindFirstObjectByType<GalleryUI>();
+        GalleryUI gallery = FindAnyObjectByType<GalleryUI>();
 
         if (gallery != null)
             gallery.gameObject.SetActive(false);
