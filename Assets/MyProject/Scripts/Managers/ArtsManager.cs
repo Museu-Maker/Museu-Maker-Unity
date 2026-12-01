@@ -59,7 +59,7 @@ public class ArtsManager : MonoBehaviour
         if (loadedYears.Contains(year))
             yield break;
 
-        string url = $"{apiURL}/{year}";
+        string url = $"{apiURL}/{year}?v={DateTime.UtcNow.Ticks}";
 
         Debug.Log(
             $"Baixando índice de obras: {url}"

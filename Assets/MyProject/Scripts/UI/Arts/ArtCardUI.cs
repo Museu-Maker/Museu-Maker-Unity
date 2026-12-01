@@ -22,7 +22,10 @@ public class ArtCardUI : MonoBehaviour
     {
         artId = art.id;
 
-        SetIndicators(false, false);
+        SetIndicators(
+            art.hasInformation,
+            art.hasAudioDescription
+        );
 
 
         string url =
@@ -57,10 +60,6 @@ public class ArtCardUI : MonoBehaviour
             )
         );
 
-        SetIndicators(
-            art.hasInformation,
-            art.hasAudioDescription
-        );
     }
 
     private void SetIndicators(bool hasInformation, bool hasAudioDescription)

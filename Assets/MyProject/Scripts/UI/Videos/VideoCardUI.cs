@@ -22,7 +22,10 @@ public class VideoCardUI : MonoBehaviour
     {
         videoId = video.id;
 
-        SetIndicators(false, false);
+        SetIndicators(
+            video.hasInformation,
+            video.hasAudioDescription
+        );
 
 
         string url =
@@ -56,10 +59,6 @@ public class VideoCardUI : MonoBehaviour
             )
         );
 
-        SetIndicators(
-            video.hasInformation,
-            video.hasAudioDescription
-        );
     }
 
     private void SetIndicators(bool hasInformation, bool hasAudioDescription)

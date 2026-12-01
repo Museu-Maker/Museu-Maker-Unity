@@ -60,7 +60,7 @@ public class VideosManager : MonoBehaviour
             yield break;
 
         string url =
-            $"{apiURL}/{year}";
+            $"{apiURL}/{year}?v={System.DateTime.UtcNow.Ticks}";
 
         Debug.Log(
             $"Baixando índice de vídeos: {url}"

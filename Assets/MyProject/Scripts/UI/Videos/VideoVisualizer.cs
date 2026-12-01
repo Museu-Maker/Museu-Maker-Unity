@@ -71,6 +71,10 @@ public class VideoVisualizer : MonoBehaviour
     private string audioDescriptionUrl;
     private bool hasAudioDescription;
     private bool resumeVideoAfterNarration;
+    private AudioClip audioDescriptionClip;
+    private bool isLoadingAudioDescription;
+    private bool playWhenAudioDescriptionLoads;
+    private int audioDescriptionRequestVersion;
 
     private void Awake()
     {
@@ -266,7 +270,11 @@ public class VideoVisualizer : MonoBehaviour
         AudioManager.Instance?.StopNarration();
         hasAudioDescription = video.hasAudioDescription;
         audioDescriptionUrl = hasAudioDescription ? videosManager.GetAudioDescriptionURL(video.id) : "";
+        ResetAudioDescriptionLoad();
         SetAudioDescriptionControls(hasAudioDescription);
+
+        if (hasAudioDescription)
+            StartCoroutine(LoadAudioDescription(audioDescriptionUrl, audioDescriptionRequestVersion));
 
         // Reset dos controles
         progressSlider.value = 0f;
@@ -336,6 +344,7 @@ public class VideoVisualizer : MonoBehaviour
     public void Close()
     {
         AudioManager.Instance?.StopNarration();
+        ResetAudioDescriptionLoad();
         ResetAudioDescriptionProgress();
         player.Stop();
 
@@ -379,19 +388,29 @@ public class VideoVisualizer : MonoBehaviour
             return;
         }
 
-        resumeVideoAfterNarration = isPrepared && player.isPlaying;
+        playWhenAudioDescriptionLoads = true;
 
-        if (resumeVideoAfterNarration)
-            player.Pause();
+        if (audioDescriptionClip != null)
+        {
+            PlayAudioDescription();
+            return;
+        }
 
-        StartCoroutine(LoadAndPlayAudioDescription());
+        if (!isLoadingAudioDescription)
+            StartCoroutine(LoadAudioDescription(audioDescriptionUrl, audioDescriptionRequestVersion));
     }
 
-    private IEnumerator LoadAndPlayAudioDescription()
+    private IEnumerator LoadAudioDescription(string url, int requestVersion)
     {
-        using UnityWebRequest request = UnityWebRequestMultimedia.GetAudioClip(audioDescriptionUrl, AudioType.MPEG);
-        ((DownloadHandlerAudioClip)request.downloadHandler).streamAudio = true;
+        isLoadingAudioDescription = true;
+
+        using UnityWebRequest request = UnityWebRequestMultimedia.GetAudioClip(url, AudioType.MPEG);
         yield return request.SendWebRequest();
+
+        if (requestVersion != audioDescriptionRequestVersion)
+            yield break;
+
+        isLoadingAudioDescription = false;
 
         if (request.result != UnityWebRequest.Result.Success)
         {
@@ -399,19 +418,34 @@ public class VideoVisualizer : MonoBehaviour
             yield break;
         }
 
-        AudioManager.Instance?.PlayNarration(DownloadHandlerAudioClip.GetContent(request));
+        audioDescriptionClip = DownloadHandlerAudioClip.GetContent(request);
+        UpdateAudioDescriptionProgress(null);
+
+        if (playWhenAudioDescriptionLoads)
+            PlayAudioDescription();
+    }
+
+    private void PlayAudioDescription()
+    {
+        if (audioDescriptionClip == null)
+            return;
+
+        playWhenAudioDescriptionLoads = false;
+        resumeVideoAfterNarration = isPrepared && player.isPlaying;
+
+        if (resumeVideoAfterNarration)
+            player.Pause();
+
+        AudioManager.Instance?.PlayNarration(audioDescriptionClip);
     }
 
     private void UpdateAudioDescriptionProgress()
     {
         AudioSource source = AudioManager.Instance?.NarrationSource;
-        if (source == null || source.clip == null || !source.isPlaying)
+        if (source == null || source.clip != audioDescriptionClip || !source.isPlaying)
             return;
 
-        if (audioDescriptionSlider != null)
-            audioDescriptionSlider.value = source.time / source.clip.length;
-        if (audioDescriptionTime != null)
-            audioDescriptionTime.text = FormatTime(source.clip.length - source.time);
+        UpdateAudioDescriptionProgress(source);
     }
 
     private void SetAudioDescriptionControls(bool visible)
@@ -428,6 +462,30 @@ public class VideoVisualizer : MonoBehaviour
             audioDescriptionSlider.value = 0f;
         if (audioDescriptionTime != null)
             audioDescriptionTime.text = "00:00";
+    }
+
+    private void ResetAudioDescriptionLoad()
+    {
+        audioDescriptionRequestVersion++;
+        audioDescriptionClip = null;
+        isLoadingAudioDescription = false;
+        playWhenAudioDescriptionLoads = false;
+        resumeVideoAfterNarration = false;
+    }
+
+    private void UpdateAudioDescriptionProgress(AudioSource source)
+    {
+        if (audioDescriptionClip == null || audioDescriptionClip.length <= 0f)
+            return;
+
+        float currentTime = source != null ? source.time : 0f;
+        float remainingTime = Mathf.Max(0f, audioDescriptionClip.length - currentTime);
+
+        if (audioDescriptionSlider != null)
+            audioDescriptionSlider.value = Mathf.Clamp01(currentTime / audioDescriptionClip.length);
+
+        if (audioDescriptionTime != null)
+            audioDescriptionTime.text = FormatTime(remainingTime);
     }
 
     private void OnNarrationPlaybackChanged(bool isPlaying)
